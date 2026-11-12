@@ -848,7 +848,7 @@
             <h3 class="text-lg font-bold text-slate-900 mb-1">Verifikasi WhatsApp</h3>
             <p class="text-[10px] text-slate-500 mb-4 leading-relaxed">Kode OTP 6-digit telah dikirim ke WhatsApp Anda: <br><span id="otp-wa-number" class="font-bold text-slate-800 text-xs"></span></p>
             
-            <input type="text" inputmode="numeric" pattern="[0-9]*" id="input-otp" placeholder="XXXXXX" class="w-full border border-slate-200 p-3 text-center tracking-[0.5em] text-xl font-bold rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-500 outline-none transition bg-slate-50 mb-2" maxlength="6">
+            <input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" id="input-otp" placeholder="XXXXXX" class="w-full border border-slate-200 p-3 text-center tracking-[0.5em] text-xl font-bold rounded-xl focus:border-green-500 focus:ring-2 focus:ring-green-500 outline-none transition bg-slate-50 mb-2" maxlength="6">
             
             <!-- TAMBAHAN: Teks Hitung Mundur -->
             <p id="otp-timer-text" class="text-[10px] font-bold text-amber-600 mb-4 tracking-widest">Sisa Waktu: 02:00</p>
@@ -3091,6 +3091,17 @@ if (!modalOtp.classList.contains('hidden')) {
                 document.getElementById('filter-undangan-container').style.display = 'none';
             }
         }
+    }
+});
+
+// Auto-submit OTP ketika sudah 6 digit
+document.getElementById('input-otp').addEventListener('input', function(e) {
+    // Bersihkan karakter selain angka jika ada yang menempel
+    this.value = this.value.replace(/[^0-9]/g, '');
+    
+    // Jika panjang OTP sudah 6 digit, otomatis jalankan verifikasi
+    if (this.value.length === 6) {
+        prosesVerifikasiOTP();
     }
 });
 
