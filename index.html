@@ -1487,48 +1487,54 @@ document.getElementById('auth-form-element').reset();
 // --------------------------------------------------------
 
                         } else {
-                            let loginIdentifier = identifierRaw.toLowerCase();
+    let loginIdentifier = identifierRaw.toLowerCase();
 
-                            if (loginIdentifier.startsWith('0') && !loginIdentifier.includes('@')) {
-                                loginIdentifier = '62' + loginIdentifier.substring(1);
-                            } else if (loginIdentifier.startsWith('+62') && !loginIdentifier.includes('@')) {
-                                loginIdentifier = '62' + loginIdentifier.substring(3);
-                            }
-                            
-                            const queryUrl = `${SUPABASE_URL}/rest/v1/members?or=(email.eq.${encodeURIComponent(loginIdentifier)},wa.eq.${encodeURIComponent(loginIdentifier)})&select=*`;
-                            
-                            const response = await fetch(queryUrl, {
-                                headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                            });
+    if (loginIdentifier.startsWith('0') && !loginIdentifier.includes('@')) {
+        loginIdentifier = '62' + loginIdentifier.substring(1);
+    } else if (loginIdentifier.startsWith('+62') && !loginIdentifier.includes('@')) {
+        loginIdentifier = '62' + loginIdentifier.substring(3);
+    }
+    
+    // 1. Tentukan brand berdasarkan domain aktif tempat user login
+    const currentBrand = window.location.hostname === 'muflihprint.vercel.app' ? 'muflih_print' : 'vi_printing';
+    
+    // 2. TAMBAHKAN FILTER BRAND PADA URL PENCARIAN
+    const queryUrl = `${SUPABASE_URL}/rest/v1/members?or=(email.eq.${encodeURIComponent(loginIdentifier)},wa.eq.${encodeURIComponent(loginIdentifier)})&brand=eq.${currentBrand}&select=*`;
+    
+    const response = await fetch(queryUrl, {
+        headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+    });
 
-                            if (!response.ok) throw new Error("Gagal terhubung ke server database.");
-                            const data = await response.json();
+    if (!response.ok) throw new Error("Gagal terhubung ke server database.");
+    const data = await response.json();
 
-                            if (!data || data.length === 0) throw new Error("Email atau Nomor WhatsApp tidak ditemukan.");
-                            const user = data[0];
+    // 3. Ubah pesan error agar relevan dengan pemisahan domain
+    if (!data || data.length === 0) throw new Error("Akun tidak ditemukan di cabang toko ini. Silakan Daftar Member Baru terlebih dahulu.");
+    
+    const user = data[0];
 
-                            if (user.password !== password) throw new Error("Password yang Anda masukkan salah.");
+    if (user.password !== password) throw new Error("Password yang Anda masukkan salah.");
 
-                            currentUser = {
-    email: user.email,
-    wa: user.wa,
-    name: user.name,
-    brand: user.brand, // <--- Ambil dari kolom database
-    address_manual: user.address_manual,
-    gps_lat: user.gps_lat,
-    gps_lng: user.gps_lng,
-    avatar: user.avatar
-};
-                            
-                            localStorage.setItem('vi_user', JSON.stringify(currentUser));
-                            kirimNotifikasiLokasi("LOGIN MEMBER", position.coords.latitude, position.coords.longitude, currentUser.address_manual, currentUser.name, currentUser.wa);
-                            await loadUserDataFromDB(currentUser.email);
-                            renderProfile();
-                            listenToOrderUpdates();
-                            setTimeout(() => {
-                                alert(`Selamat datang kembali, ${currentUser.name}!`);
-                            }, 100);
-                        }
+    currentUser = {
+        email: user.email,
+        wa: user.wa,
+        name: user.name,
+        brand: currentBrand, // 4. Paksa gunakan brand dari domain, BUKAN user.brand dari database
+        address_manual: user.address_manual,
+        gps_lat: user.gps_lat,
+        gps_lng: user.gps_lng,
+        avatar: user.avatar
+    };
+    
+    localStorage.setItem('vi_user', JSON.stringify(currentUser));
+    kirimNotifikasiLokasi("LOGIN MEMBER", position.coords.latitude, position.coords.longitude, currentUser.address_manual, currentUser.name, currentUser.wa);
+    await loadUserDataFromDB(currentUser.email);
+    renderProfile();
+    listenToOrderUpdates();
+    setTimeout(() => {
+        alert(`Selamat datang kembali, ${currentUser.name}!`);
+    }, 100);
+}
 
                     } catch (error) {
                         alert(error.message);
