@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title id="main-title">Memuat...</title>
     <script>
-        // Mengeksekusi title secara instan sebelum seluruh halaman dimuat
-        if (window.location.hostname === 'muflihprint.vercel.app') {
-            document.getElementById('main-title').innerText = 'Muflih Print';
-        } else {
-            document.getElementById('main-title').innerText = 'VI PRINTING';
-        }
-    </script>
+    // Eksekusi instan sebelum browser menggambar apapun di layar
+    if (window.location.hostname === 'muflihprint.vercel.app') {
+        document.documentElement.classList.add('is-muflih');
+    } else {
+        document.documentElement.classList.add('is-vip');
+    }
+</script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
