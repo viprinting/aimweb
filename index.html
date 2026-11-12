@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title id="main-title">Memuat...</title>
     <script>
     // Eksekusi instan sebelum browser menggambar apapun di layar
     if (window.location.hostname === 'muflihprint.vercel.app') {
         document.documentElement.classList.add('is-muflih');
+        document.title = "Muflih Print - Cetak Hemat, Hasil Tetap Berkualitas";
     } else {
         document.documentElement.classList.add('is-vip');
+        document.title = "VI Printing - Cepat Dicetak Siap Disebar";
     }
 </script>
     <script src="https://cdn.tailwindcss.com"></script>
