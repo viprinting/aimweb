@@ -213,22 +213,30 @@
 
         <!-- SCRIPT DETEKSI DOMAIN INSTAN MENCEGAH KEDIPAN -->
         <script>
-            (function() {
-                const domain = window.location.hostname;
-                const judulUtama = document.querySelector('h1.text-lg');
-                const sloganTag = document.querySelector('p.slogan-font');
-                const logoImg = document.querySelector('img[alt="Logo VI Printing"]');
-                
-                if (domain === 'muflihprint.vercel.app') {
-                    if (judulUtama) judulUtama.innerHTML = `MUFLIH <span class="text-amber-600">PRINT</span>`;
-                    if (sloganTag) sloganTag.innerText = 'CETAK HEMAT, HASIL TETAP BERKUALITAS';
-                    if (logoImg) {
-                        logoImg.src = './logo-muflih.png';
-                        logoImg.alt = 'Logo Muflih Print';
-                    }
-                }
-            })();
-        </script>
+    (function() {
+        const domain = window.location.hostname;
+        const judulUtama = document.querySelector('h1.text-lg');
+        const sloganTag = document.querySelector('p.slogan-font');
+        const logoImg = document.querySelector('img[alt="Logo VI Printing"]');
+        const logoContainer = document.getElementById('logo-container'); // Ambil elemen pembungkus logo
+        
+        if (domain === 'muflihprint.vercel.app') {
+            if (judulUtama) judulUtama.innerHTML = `MUFLIH <span class="text-amber-600">PRINT</span>`;
+            if (sloganTag) sloganTag.innerText = 'CETAK HEMAT, HASIL TETAP BERKUALITAS';
+            
+            if (logoImg) {
+                logoImg.src = './logo-muflih.png';
+                logoImg.alt = 'Logo Muflih Print';
+            }
+
+            // PERBESAR KOTAK LOGO KHUSUS UNTUK MUFLIH PRINT
+            if (logoContainer) {
+                // Mengubah ukuran dari w-10 h-10 menjadi w-12 h-12 di HP, dan w-14 h-14 di komputer/laptop
+                logoContainer.className = "w-10 h-10 md:w-14 md:h-14 flex items-center justify-center rounded-sm overflow-hidden bg-transparent";
+            }
+        }
+    })();
+</script>
 
         <main id="view-home" class="view-section active max-w-7xl mx-auto px-4 py-6 md:px-6 md:py-8 bg-white min-h-screen">   
             <!-- BANNER ULASAN GOOGLE MAPS -->
