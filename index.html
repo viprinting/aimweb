@@ -1236,8 +1236,8 @@ function backToCategories(skipHistory = false) {
                     pHTML = `
                         <div class="flex flex-col mt-0.5">
                             <span class="text-[11px] font-bold text-amber-600 italic">
-                                ${formatIDR(item.harga_promo)} <span class="text-[8px] font-bold not-italic text-amber-700 bg-amber-100 px-1 py-0.5 ml-1 rounded">Maks. ${item.max_promo || detail.qtyPromo} pcs</span>
-                            </span>
+    ${formatIDR(item.harga_promo)} ${item.max_promo ? `<span class="text-[8px] font-bold not-italic text-amber-700 bg-amber-100 px-1 py-0.5 ml-1 rounded">Maks. ${item.max_promo} pcs</span>` : ''}
+</span>
                             <span class="text-[9px] font-bold text-slate-500 italic mt-0.5">${formatIDR(item.harga)} (Harga Normal)</span>
                         </div>`;
                 } else {
@@ -2340,8 +2340,8 @@ container.innerHTML = cart.map((item, index) => {
         priceDisplayHTML = `
             <div class="flex flex-col mt-0.5">
                 <span class="text-[11px] font-bold text-amber-600 italic">
-                    ${formatIDR(item.harga_promo)} <span class="text-[8px] font-bold not-italic text-amber-700 bg-amber-100 px-1 py-0.5 ml-1 rounded">Maks. ${item.max_promo || detail.qtyPromo} pcs</span>
-                </span>
+    ${formatIDR(item.harga_promo)} ${item.max_promo ? `<span class="text-[8px] font-bold not-italic text-amber-700 bg-amber-100 px-1 py-0.5 ml-1 rounded">Maks. ${item.max_promo} pcs</span>` : ''}
+</span>
                 <span class="text-[9px] font-bold text-slate-500 italic mt-0.5">${formatIDR(item.harga)} (Harga Normal)</span>
             </div>
         `;
@@ -2798,7 +2798,7 @@ fetch(`${SUPABASE_URL}/rest/v1/keranjang?id=eq.${cart[i].cartItemId}&brand=eq.${
                 textPromoHTML = `
                     <div class="mt-1.5 bg-amber-50 border border-amber-100 p-1.5 rounded text-[8.5px] text-amber-700 leading-relaxed shadow-sm">
                         <span class="font-bold block mb-0.5">Rincian Pembelian:</span>
-                        • ${qtyP} pcs x ${formatIDR(hargaPromo)} <span class="bg-amber-200 text-amber-800 px-1 py-0.5 rounded italic text-[7px] ml-1">Maks. Promo ${qtyP} pcs</span> = <strong>${formatIDR(totalPromo)}</strong><br>
+                        • ${qtyP} pcs x ${formatIDR(hargaPromo)} ${item.max_promo ? `<span class="bg-amber-200 text-amber-800 px-1 py-0.5 rounded italic text-[7px] ml-1">Maks. Promo ${item.max_promo} pcs</span>` : ''} = <strong>${formatIDR(totalPromo)}</strong><br>
                         • ${qtyN} pcs x ${formatIDR(hargaAsli)} = <strong>${formatIDR(totalNormal)}</strong>
                     </div>
                 `;
