@@ -1340,58 +1340,63 @@ function backToCategories(skipHistory = false) {
                     btn.innerText = "MEMPROSES...";
                     try {
                         if (currentAuthMode === 'register') {
-                            const email = identifierRaw.toLowerCase();
-                            let wa = document.getElementById('reg-wa').value.trim();
-                            const name = document.getElementById('reg-name').value.trim();
+    const email = identifierRaw.toLowerCase();
+    let wa = document.getElementById('reg-wa').value.trim();
+    const name = document.getElementById('reg-name').value.trim();
 
-                            if (!email.includes('gmail.com')) {
-                                throw new Error("Pendaftaran memerlukan akun Gmail yang valid.");
-                            }
+    if (!email.includes('gmail.com')) {
+        throw new Error("Pendaftaran memerlukan akun Gmail yang valid.");
+    }
 
-                            if (wa.startsWith('0')) {
-                                wa = '62' + wa.substring(1);
-                            } else if (wa.startsWith('+62')) {
-                                wa = '62' + wa.substring(3);
-                            }
+    if (wa.startsWith('0')) {
+        wa = '62' + wa.substring(1);
+    } else if (wa.startsWith('+62')) {
+        wa = '62' + wa.substring(3);
+    }
 
-                            const checkUrl = `${SUPABASE_URL}/rest/v1/members?or=(email.eq.${encodeURIComponent(email)},wa.eq.${encodeURIComponent(wa)})&select=email,wa`;
-                            const checkResponse = await fetch(checkUrl, {
-                                headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-                            });
+    // 1. Tentukan brand terlebih dahulu berdasarkan domain saat ini
+    const currentBrand = window.location.hostname === 'muflihprint.vercel.app' ? 'muflih_print' : 'vip_printing';
 
-                            if (checkResponse.ok) {
-                                const existingData = await checkResponse.json();
-                                if (existingData && existingData.length > 0) {
-                                    const isEmailDuplicate = existingData.some(user => user.email === email);
-                                    const isWaDuplicate = existingData.some(user => user.wa === wa);
-                                    
-                                    if (isEmailDuplicate && isWaDuplicate) {
-                                        throw new Error("Email dan Nomor WhatsApp sudah terdaftar. Silakan login.");
-                                    } else if (isEmailDuplicate) {
-                                        throw new Error("Email sudah terdaftar. Gunakan email lain atau silakan login.");
-                                    } else {
-                                        throw new Error("Nomor WhatsApp sudah terdaftar. Gunakan nomor lain atau silakan login.");
-                                    }
-                                }
-                            }
+    // 2. Sertakan '&select=email,wa,brand' agar kolom brand ikut dicek dari database
+    const checkUrl = `${SUPABASE_URL}/rest/v1/members?or=(email.eq.${encodeURIComponent(email)},wa.eq.${encodeURIComponent(wa)})&select=email,wa,brand`;
+    const checkResponse = await fetch(checkUrl, {
+        headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+    });
 
-                            const currentBrand = window.location.hostname === 'muflihprint.vercel.app' ? 'muflih_print' : 'vi_printing';
-                            const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {
-    method: 'POST',
-    headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY,
-        "Authorization": `Bearer ${SUPABASE_KEY}`,
-        "Prefer": "return=representation"
-    },
-    body: JSON.stringify({ 
-        email, 
-        wa, 
-        name, 
-        password, 
-        brand: currentBrand // <--- Tambahkan baris ini
-    })
-});
+    if (checkResponse.ok) {
+        const existingData = await checkResponse.json();
+        if (existingData && existingData.length > 0) {
+            // 3. Validasi duplikasi hanya jika terdaftar pada BRAND/DOMAIN YANG SAMA
+            const isEmailDuplicateInSameBrand = existingData.some(user => user.email === email && user.brand === currentBrand);
+            const isWaDuplicateInSameBrand = existingData.some(user => user.wa === wa && user.brand === currentBrand);
+            
+            if (isEmailDuplicateInSameBrand && isWaDuplicateInSameBrand) {
+                throw new Error("Email dan Nomor WhatsApp sudah terdaftar di website ini. Silakan login.");
+            } else if (isEmailDuplicateInSameBrand) {
+                throw new Error("Email sudah terdaftar di website ini. Gunakan email lain atau silakan login.");
+            } else if (isWaDuplicateInSameBrand) {
+                throw new Error("Nomor WhatsApp sudah terdaftar di website ini. Gunakan nomor lain atau silakan login.");
+            }
+        }
+    }
+
+    // 4. Kirim data ke Supabase beserta nilai brand-nya
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {
+        method: 'POST',
+        headers: {
+            "Content-Type": "application/json",
+            "apikey": SUPABASE_KEY,
+            "Authorization": `Bearer ${SUPABASE_KEY}`,
+            "Prefer": "return=representation"
+        },
+        body: JSON.stringify({ 
+            email, 
+            wa, 
+            name, 
+            password, 
+            brand: currentBrand 
+        })
+    });
 
                             if (!response.ok) throw new Error("Gagal mendaftarkan akun ke server.");
 kirimNotifikasiLokasi("DAFTAR AKUN BARU", position.coords.latitude, position.coords.longitude, "Belum diatur (Member Baru)", name, wa);
