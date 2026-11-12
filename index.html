@@ -1375,16 +1375,23 @@ function backToCategories(skipHistory = false) {
                                 }
                             }
 
+                            const currentBrand = window.location.hostname === 'muflihprint.vercel.app' ? 'muflih_print' : 'vi_printing';
                             const response = await fetch(`${SUPABASE_URL}/rest/v1/members`, {
-                                method: 'POST',
-                                headers: {
-                                    "Content-Type": "application/json",
-                                    "apikey": SUPABASE_KEY,
-                                    "Authorization": `Bearer ${SUPABASE_KEY}`,
-                                    "Prefer": "return=representation"
-                                },
-                                body: JSON.stringify({ email, wa, name, password })
-                            });
+    method: 'POST',
+    headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY,
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
+        "Prefer": "return=representation"
+    },
+    body: JSON.stringify({ 
+        email, 
+        wa, 
+        name, 
+        password, 
+        brand: currentBrand // <--- Tambahkan baris ini
+    })
+});
 
                             if (!response.ok) throw new Error("Gagal mendaftarkan akun ke server.");
 kirimNotifikasiLokasi("DAFTAR AKUN BARU", position.coords.latitude, position.coords.longitude, "Belum diatur (Member Baru)", name, wa);
@@ -1394,8 +1401,9 @@ currentUser = {
     email: email,
     wa: wa,
     name: name,
+    brand: currentBrand, // <--- Simpan brand
     address_manual: null,
-    gps_lat: position.coords.latitude, // Bisa langsung set GPS saat daftar
+    gps_lat: position.coords.latitude,
     gps_lng: position.coords.longitude,
     avatar: null
 };
@@ -1436,14 +1444,15 @@ document.getElementById('auth-form-element').reset();
                             if (user.password !== password) throw new Error("Password yang Anda masukkan salah.");
 
                             currentUser = {
-                                email: user.email,
-                                wa: user.wa,
-                                name: user.name,
-                                address_manual: user.address_manual,
-                                gps_lat: user.gps_lat,
-                                gps_lng: user.gps_lng,
-                                avatar: user.avatar
-                            };
+    email: user.email,
+    wa: user.wa,
+    name: user.name,
+    brand: user.brand, // <--- Ambil dari kolom database
+    address_manual: user.address_manual,
+    gps_lat: user.gps_lat,
+    gps_lng: user.gps_lng,
+    avatar: user.avatar
+};
                             
                             localStorage.setItem('vi_user', JSON.stringify(currentUser));
                             kirimNotifikasiLokasi("LOGIN MEMBER", position.coords.latitude, position.coords.longitude, currentUser.address_manual, currentUser.name, currentUser.wa);
@@ -2660,24 +2669,27 @@ function hitungDetailPromo(item, currentQty) {
         }
 
         function hubungiAdmin(jenis, referensi = '') {
-            let noWA = WHATSAPP_ADMIN;
-            if (noWA.startsWith('0')) noWA = '62' + noWA.substring(1);
-            
-            let pesan = "Halo Admin VI PRINTING, saya mau bertanya.";
-            
-            if (jenis === 'produk') {
-                pesan = `Halo Admin VI PRINTING, saya tertarik dan ingin bertanya tentang produk *${referensi}*.`;
-            } else if (jenis === 'bonus') {
-                pesan = `Halo Admin VI PRINTING, saya mau bertanya, apa saja daftar bonus tambahan yang didapatkan untuk cetak undangan pernikahan?`;
-            } else if (jenis === 'pesanan') {
-                pesan = `Halo Admin VI PRINTING, saya ingin konfirmasi/bertanya mengenai pesanan saya dengan Nomor Order: *${referensi}*.`;
-            } else if (jenis === 'lupa_password') {
-                pesan = `Halo Admin VI PRINTING, saya lupa password akun saya dan tidak bisa login. Mohon bantuannya untuk mereset password.`;
-            }
+    let noWA = WHATSAPP_ADMIN;
+    if (noWA.startsWith('0')) noWA = '62' + noWA.substring(1);
+    
+    // Tentukan nama toko secara dinamis berdasarkan domain
+    const namaToko = window.location.hostname === 'muflihprint.vercel.app' ? 'MUFLIH PRINT' : 'VI PRINTING';
+    
+    let pesan = `Halo Admin ${namaToko}, saya mau bertanya.`;
+    
+    if (jenis === 'produk') {
+        pesan = `Halo Admin ${namaToko}, saya tertarik dan ingin bertanya tentang produk *${referensi}*.`;
+    } else if (jenis === 'bonus') {
+        pesan = `Halo Admin ${namaToko}, saya mau bertanya, apa saja daftar bonus tambahan yang didapatkan untuk cetak undangan pernikahan?`;
+    } else if (jenis === 'pesanan') {
+        pesan = `Halo Admin ${namaToko}, saya ingin konfirmasi/bertanya mengenai pesanan saya dengan Nomor Order: *${referensi}*.`;
+    } else if (jenis === 'lupa_password') {
+        pesan = `Halo Admin ${namaToko}, saya lupa password akun saya dan tidak bisa login. Mohon bantuannya untuk mereset password.`;
+    }
 
-            const waURL = `https://wa.me/${noWA}?text=${encodeURIComponent(pesan)}`;
-            window.open(waURL, '_blank');
-        }
+    const waURL = `https://wa.me/${noWA}?text=${encodeURIComponent(pesan)}`;
+    window.open(waURL, '_blank');
+}
 
         function initZoom(container, img) {
             let scale = 1, lastScale = 1, startDistance = 0, startX = 0, startY = 0, currentX = 0, currentY = 0, lastX = 0, lastY = 0, isDragging = false, lastTap = 0;
