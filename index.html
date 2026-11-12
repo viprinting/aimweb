@@ -1415,7 +1415,7 @@ function backToCategories(skipHistory = false) {
     }
 
     // 1. Tentukan brand terlebih dahulu berdasarkan domain saat ini
-    const currentBrand = window.location.hostname === 'muflihprint.vercel.app' ? 'muflih_print' : 'vip_printing';
+    const currentBrand = window.location.hostname === 'muflihprint.vercel.app' ? 'muflih_print' : 'vi_printing';
 
     // 2. Sertakan '&select=email,wa,brand' agar kolom brand ikut dicek dari database
     const checkUrl = `${SUPABASE_URL}/rest/v1/members?or=(email.eq.${encodeURIComponent(email)},wa.eq.${encodeURIComponent(wa)})&select=email,wa,brand`;
