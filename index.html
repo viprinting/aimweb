@@ -237,22 +237,22 @@
 
         <main id="view-home" class="view-section active max-w-7xl mx-auto px-4 py-6 md:px-6 md:py-8 bg-white min-h-screen">   
             <!-- BANNER ULASAN GOOGLE MAPS -->
-            <a href="https://g.page/r/CUZNHVBbqmlfEBM/review" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between bg-white border border-slate-200 p-4 rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-500 transition-all duration-300 mb-2 w-full max-w-2xl mx-auto animate-in fade-in slide-in-from-top-4">
-                <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 bg-slate-50 border border-slate-100 rounded-full flex items-center justify-center group-hover:bg-amber-50 group-hover:scale-110 transition-all duration-300 shrink-0">
-                        <!-- SVG Ikon Bintang Google -->
-                        <svg class="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="text-[11px] md:text-xs font-bold text-slate-900 uppercase tracking-widest mb-0.5">Puas Dengan Layanan Kami?</h4>
-                        <p class="text-[9px] md:text-[10px] text-slate-500 uppercase tracking-wider">Bantu berikan ulasan di Google Maps</p>
-                    </div>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors border border-slate-100 group-hover:border-amber-500">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-                </div>
-            </a>
-            <!-- END BANNER ULASAN GOOGLE MAPS -->
+<a id="google-review-link" href="https://g.page/r/CUZNHVBbqmlfEBM/review" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between bg-white border border-slate-200 p-4 rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-500 transition-all duration-300 mb-2 w-full max-w-2xl mx-auto animate-in fade-in slide-in-from-top-4">
+    <div class="flex items-center gap-4">
+        <div class="w-12 h-12 bg-slate-50 border border-slate-100 rounded-full flex items-center justify-center group-hover:bg-amber-50 group-hover:scale-110 transition-all duration-300 shrink-0">
+            <!-- SVG Ikon Bintang Google -->
+            <svg class="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+        </div>
+        <div>
+            <h4 class="text-[11px] md:text-xs font-bold text-slate-900 uppercase tracking-widest mb-0.5">Puas Dengan Layanan Kami?</h4>
+            <p class="text-[9px] md:text-[10px] text-slate-500 uppercase tracking-wider">Bantu berikan ulasan di Google Maps</p>
+        </div>
+    </div>
+    <div class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors border border-slate-100 group-hover:border-amber-500">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+    </div>
+</a>
+<!-- END BANNER ULASAN GOOGLE MAPS -->
 
             <!-- TOMBOL PILIHAN KATEGORI AWAL -->
             <div id="category-selector" class="flex flex-col items-center justify-center flex-grow py-8 md:py-16 px-4 animate-in fade-in duration-500">
@@ -815,7 +815,9 @@
      
         const SUPABASE_URL = "https://zqxeoveanevsvynptckm.supabase.co";
         const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpxeGVvdmVhbmV2c3Z5bnB0Y2ttIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQyNzUzODEsImV4cCI6MjA4OTg1MTM4MX0.eeIaytpW1wtWPJc2FbhufkDkhONUt9yypTZU4dTVmsM";
-        const WHATSAPP_ADMIN = "6285657175873";
+        const WHATSAPP_ADMIN = window.location.hostname === 'muflihprint.vercel.app' 
+    ? '6281574009621' 
+    : '6285657175873';
         
         let listProduk = [];
         let currentProductGallery = [];
@@ -1712,8 +1714,11 @@ document.getElementById('auth-form-element').reset();
         }
 
         function getImageUrl(url) {
-    // Ganti URL_RAW_GITHUB_ANDA dengan link gambar yang Anda salin di Langkah 1
-    if (!url || url.trim() === "") return "./logo-vip.png";
+    if (!url || url.trim() === "") {
+        return window.location.hostname === 'muflihprint.vercel.app' 
+            ? './logo-muflih.png' 
+            : './logo-vip.png';
+    }
     return url.trim();
 }
         
@@ -1859,7 +1864,7 @@ document.getElementById('auth-form-element').reset();
                     <div class="product-card">
                         <div class="image-container cursor-pointer group" onclick="bukaModalById('${item.id}')">
                             ${isPromo ? '<div class="absolute top-2 right-2 z-10 text-[7px] font-bold px-2.5 py-1 promo-tag uppercase tracking-[0.1em] rounded shadow-md">PROMO</div>' : ''}
-                            <img src="${getImageUrl(daftarGambar[0])}" loading="lazy" class="${getImageUrl(daftarGambar[0]).includes('logo-vip.png') ? 'w-24 h-24 object-contain absolute inset-0 m-auto opacity-50' : 'w-full h-full object-cover'}">
+                            <img src="${getImageUrl(daftarGambar[0])}" loading="lazy" class="${getImageUrl(daftarGambar[0]).includes('logo-vip.png') || getImageUrl(daftarGambar[0]).includes('logo-muflih.png') ? 'w-24 h-24 object-contain absolute inset-0 m-auto opacity-50' : 'w-full h-full object-cover'}">
                         </div>
                         <div class="p-4 text-center">
                             <span class="text-[7px] font-extrabold text-amber-500 uppercase tracking-[0.2em] mb-1 block bg-amber-50 inline-block px-1.5 py-0.5 rounded">${item.kategori}</span>
@@ -2270,7 +2275,7 @@ container.innerHTML = cart.map((item, index) => {
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
         </button>
 
-        <img src="${getImageUrl(daftarGambar[0])}" class="${getImageUrl(daftarGambar[0]).includes('logo-vip.png') ? 'w-10 h-10 object-contain m-auto opacity-50 mt-4' : 'w-16 h-20 rounded object-cover'} bg-slate-100">
+        <img src="${getImageUrl(daftarGambar[0])}" class="${getImageUrl(daftarGambar[0]).includes('logo-vip.png') || getImageUrl(daftarGambar[0]).includes('logo-muflih.png') ? 'w-10 h-10 object-contain m-auto opacity-50 mt-4' : 'w-16 h-20 rounded object-cover'} bg-slate-100">
         
         <div class="flex-1 flex flex-col justify-between">
             <div class="pr-7">
@@ -2843,14 +2848,26 @@ if (!modalOtp.classList.contains('hidden')) {
 });
 
         window.onload = async () => {
-           history.replaceState({ page: 'home', category: null }, "", "#home");
-            loadData();
-            if (currentUser) {
-                await loadUserDataFromDB(currentUser.email);
-            }
-            renderProfile();
-            updateCartBadge();
-        };
+    history.replaceState({ page: 'home', category: null }, "", "#home");
+    
+    // --- PENYESUAIAN LINK ULASAN GOOGLE MAPS OTOMATIS ---
+    const reviewLinkEl = document.getElementById('google-review-link');
+    if (reviewLinkEl) {
+        if (window.location.hostname === 'muflihprint.vercel.app') {
+            reviewLinkEl.href = 'https://g.page/r/CZ2uR0Svd9XZEBM/review';
+        } else {
+            reviewLinkEl.href = 'https://g.page/r/CUZNHVBbqmlfEBM/review';
+        }
+    }
+    // ----------------------------------------------------
+
+    loadData();
+    if (currentUser) {
+        await loadUserDataFromDB(currentUser.email);
+    }
+    renderProfile();
+    updateCartBadge();
+};
 
         window.onresize = () => updateIndicator(document.querySelector('.filter-btn.active'));
     </script>
