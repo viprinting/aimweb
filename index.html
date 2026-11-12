@@ -14,6 +14,7 @@
     }
 </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -260,7 +261,7 @@
                 <h2 class="text-xl md:text-3xl font-bold serif-font text-slate-900 mb-2 text-center uppercase tracking-widest">Pilih Kategori</h2>
                 <p class="text-[10px] md:text-xs text-slate-500 mb-8 text-center uppercase tracking-wider">Silakan pilih jenis produk yang ingin Anda lihat</p>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 w-full max-w-2xl">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-2xl">
                     <!-- Tombol Undangan -->
                     <button onclick="openCategory('undangan')" class="group relative overflow-hidden rounded-2xl bg-slate-900 p-8 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 border border-slate-800">
                         <div class="absolute inset-0 bg-gradient-to-br from-amber-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"></div>
@@ -284,6 +285,18 @@
                             <p class="text-slate-500 text-[9px] md:text-[10px] text-center leading-relaxed">Produk tambahan, alat tulis kantor & jasa cetak lainnya</p>
                         </div>
                     </button>
+
+                    <!-- Tombol Cetak PDF -->
+<button onclick="switchView('pdf')" class="group relative overflow-hidden rounded-2xl bg-blue-50 border border-blue-200 p-8 shadow-sm hover:shadow-xl hover:border-blue-500 transition-all hover:-translate-y-1">
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"></div>
+    <div class="relative z-10 flex flex-col items-center">
+        <div class="w-16 h-16 bg-blue-100 text-blue-600 group-hover:text-white group-hover:bg-blue-600 rounded-full flex items-center justify-center mb-4 transition-colors border border-blue-200">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        </div>
+        <h3 class="text-slate-900 font-bold text-[13px] md:text-base uppercase tracking-widest mb-2">Cetak PDF</h3>
+        <p class="text-slate-500 text-[9px] md:text-[10px] text-center leading-relaxed">Upload PDF, hitung warna otomatis & cetak</p>
+    </div>
+</button>
                 </div>
             </div>
 
@@ -467,6 +480,53 @@
                 </button>
             </div>
         </main>
+
+        <main id="view-pdf" class="view-section max-w-3xl mx-auto px-4 py-6 min-h-screen pb-40">
+    <div class="flex items-center justify-between mb-6 border-b border-slate-200 pb-3">
+        <h2 class="text-lg md:text-xl font-bold serif-font text-slate-900 uppercase tracking-widest">Kalkulasi Cetak PDF</h2>
+        <button onclick="switchView('home')" class="flex items-center gap-1.5 text-[9px] font-bold text-slate-500 hover:text-amber-600 uppercase tracking-widest transition-colors bg-slate-100 hover:bg-amber-50 px-3 py-1.5 rounded-full">
+            Kembali
+        </button>
+    </div>
+
+    <!-- Area Upload -->
+    <div id="pdf-upload-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center">
+        <input type="file" id="pdf-file-input" class="hidden" accept=".pdf" multiple />
+        <div onclick="document.getElementById('pdf-file-input').click()" class="border-2 border-dashed border-slate-300 rounded-xl p-8 hover:bg-slate-50 hover:border-amber-400 cursor-pointer transition-all">
+            <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+            <h3 class="text-sm font-bold text-slate-700 mb-1">Tap untuk Pilih File PDF</h3>
+            <p class="text-[10px] text-slate-500">Mendukung banyak file sekaligus</p>
+        </div>
+    </div>
+
+    <!-- Area Progress -->
+    <div id="pdf-progress-section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mt-4">
+        <h3 class="text-xs font-bold text-slate-700 mb-4 text-center uppercase">Menganalisis File...</h3>
+        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden mb-2">
+            <div id="pdf-progress-bar" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="pdf-progress-text" class="text-[9px] text-center text-slate-500 font-bold tracking-widest"></p>
+    </div>
+
+    <!-- Area Hasil & Tombol Keranjang -->
+    <div id="pdf-results-section" class="hidden mt-4 space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h3 class="font-bold text-[11px] text-slate-900 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Rincian Halaman Ditemukan</h3>
+            <div class="space-y-2 text-xs text-slate-600">
+                <div class="flex justify-between"><span>Hitam Putih (BW):</span> <strong id="res-bw">0 hal</strong></div>
+                <div class="flex justify-between"><span>Warna Ringan (<= 20%):</span> <strong id="res-light">0 hal</strong></div>
+                <div class="flex justify-between"><span>Warna Sedang (> 20%):</span> <strong id="res-medium">0 hal</strong></div>
+                <div class="flex justify-between"><span>Warna Full (> 50%):</span> <strong id="res-heavy">0 hal</strong></div>
+            </div>
+        </div>
+        <button onclick="masukkanPdfKeKeranjang()" class="w-full flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-[11px] uppercase tracking-[0.1em] py-4 rounded-xl hover:bg-slate-800 transition shadow-lg">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            Masukkan ke Keranjang
+        </button>
+    </div>
+
+    <canvas id="hidden-pdf-canvas" class="hidden"></canvas>
+</main>
     </div>
 
     <nav class="fixed bottom-0 w-full z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200 pb-safe shadow-[0_-5px_15px_rgba(0,0,0,0.02)]">
@@ -2525,6 +2585,165 @@ function hitungDetailPromo(item, currentQty) {
                 renderOrderHistory();
             }
         }
+
+        // --- KONFIGURASI PDF.JS & PDF ANALYZER ---
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let hasilPdfGlobal = { bw: 0, light: 0, medium: 0, heavy: 0 };
+let namaFilePdf = [];
+
+document.getElementById('pdf-file-input').addEventListener('change', async (e) => {
+    if (e.target.files && e.target.files.length > 0) {
+        await prosesFilePdf(e.target.files);
+    }
+});
+
+async function prosesFilePdf(files) {
+    const validFiles = Array.from(files).filter(file => file.type === 'application/pdf');
+    if (validFiles.length === 0) return alert('Pilih format file PDF.');
+
+    document.getElementById('pdf-upload-section').classList.add('hidden');
+    document.getElementById('pdf-results-section').classList.add('hidden');
+    document.getElementById('pdf-progress-section').classList.remove('hidden');
+
+    hasilPdfGlobal = { bw: 0, light: 0, medium: 0, heavy: 0 };
+    namaFilePdf = [];
+    
+    const canvas = document.getElementById('hidden-pdf-canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const progressBar = document.getElementById('pdf-progress-bar');
+    const progressText = document.getElementById('pdf-progress-text');
+
+    for (let fIndex = 0; fIndex < validFiles.length; fIndex++) {
+        const file = validFiles[fIndex];
+        namaFilePdf.push(file.name);
+        
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const totalPages = pdf.numPages;
+
+            for (let i = 1; i <= totalPages; i++) {
+                const totalProgress = (((fIndex / validFiles.length) + ((i / totalPages) * (1 / validFiles.length))) * 100);
+                progressBar.style.width = `${totalProgress}%`;
+                progressText.innerText = `Menganalisis: ${file.name} (Hal ${i}/${totalPages})`;
+                
+                const pageData = await analisaPikselPdf(pdf, i, canvas, ctx);
+                hasilPdfGlobal[pageData.category]++;
+            }
+        } catch (err) {
+            console.error("Gagal membaca PDF:", err);
+            alert(`Gagal memproses file ${file.name}`);
+        }
+    }
+
+    // Tampilkan Hasil
+    document.getElementById('pdf-progress-section').classList.add('hidden');
+    document.getElementById('pdf-results-section').classList.remove('hidden');
+    
+    document.getElementById('res-bw').innerText = `${hasilPdfGlobal.bw} hal`;
+    document.getElementById('res-light').innerText = `${hasilPdfGlobal.light} hal`;
+    document.getElementById('res-medium').innerText = `${hasilPdfGlobal.medium} hal`;
+    document.getElementById('res-heavy').innerText = `${hasilPdfGlobal.heavy} hal`;
+}
+
+async function analisaPikselPdf(pdf, pageNumber, canvas, ctx) {
+    const page = await pdf.getPage(pageNumber);
+    const viewport = page.getViewport({ scale: 0.3 }); // RENDER_SCALE dari kode lama
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let coloredPixels = 0;
+
+    for (let i = 0; i < imgData.length; i += 4) {
+        const max = Math.max(imgData[i], imgData[i+1], imgData[i+2]);
+        const min = Math.min(imgData[i], imgData[i+1], imgData[i+2]);
+        if (max - min > 10) coloredPixels++; // COLOR_THRESHOLD
+    }
+
+    let colorPercentage = (coloredPixels / (canvas.width * canvas.height * 0.85)) * 100;
+    
+    if (colorPercentage <= 0.1) return { category: 'bw' };
+    if (colorPercentage <= 20) return { category: 'light' };
+    if (colorPercentage <= 50) return { category: 'medium' };
+    return { category: 'heavy' };
+}
+
+function masukkanPdfKeKeranjang() {
+    if (!currentUser) {
+        alert('Silakan login di menu Profil terlebih dahulu.');
+        switchView('profile');
+        return;
+    }
+
+    // 1. Mencocokkan data produk dengan hasil kalkulasi SECARA PERSIS (100% Cocok)
+    // PASTIKAN teks di dalam tanda kutip sama persis dengan nama produk di database Anda (gunakan huruf kecil semua)
+    const prodBw = listProduk.find(p => p.nama.toLowerCase() === 'print hitam putih a4');
+    const prodLight = listProduk.find(p => p.nama.toLowerCase() === 'print warna ringan a4');
+    const prodMedium = listProduk.find(p => p.nama.toLowerCase() === 'print warna sedang a4');
+    const prodHeavy = listProduk.find(p => p.nama.toLowerCase() === 'print warna full a4');
+
+    // 2. MENGHAPUS DATA LAMA DI KERANJANG (AGAR TIDAK DOUBLE HITUNG)
+    // Kumpulkan ID produk cetak PDF yang valid
+    const idsToRemove = [prodBw?.id, prodLight?.id, prodMedium?.id, prodHeavy?.id].filter(Boolean);
+
+    // Loop dari belakang agar index tidak berantakan saat ada item yang di-splice (dihapus)
+    for (let i = cart.length - 1; i >= 0; i--) {
+        // Jika item di keranjang cocok dengan ID produk PDF dan tidak punya catatan khusus (concept)
+        if (idsToRemove.includes(cart[i].id) && !cart[i].concept) {
+            
+            // Hapus dari database Supabase
+            fetch(`${SUPABASE_URL}/rest/v1/keranjang?id=eq.${cart[i].cartItemId}`, {
+                method: 'DELETE',
+                headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+            }).catch(err => console.error(err));
+
+            // Hapus dari array cart lokal
+            cart.splice(i, 1);
+        }
+    }
+    
+    // Simpan keranjang yang sudah bersih ke localStorage
+    localStorage.setItem('vi_cart', JSON.stringify(cart));
+
+    // 3. MEMASUKKAN HASIL HITUNGAN BARU
+    let ditambahkan = false;
+    
+    if (hasilPdfGlobal.bw > 0 && prodBw) { 
+        tambahKeKeranjang(prodBw, hasilPdfGlobal.bw, null); 
+        ditambahkan = true; 
+    }
+    if (hasilPdfGlobal.light > 0 && prodLight) { 
+        tambahKeKeranjang(prodLight, hasilPdfGlobal.light, null); 
+        ditambahkan = true; 
+    }
+    if (hasilPdfGlobal.medium > 0 && prodMedium) { 
+        tambahKeKeranjang(prodMedium, hasilPdfGlobal.medium, null); 
+        ditambahkan = true; 
+    }
+    if (hasilPdfGlobal.heavy > 0 && prodHeavy) { 
+        tambahKeKeranjang(prodHeavy, hasilPdfGlobal.heavy, null); 
+        ditambahkan = true; 
+    }
+
+    if (ditambahkan) {
+        alert('Hasil kalkulasi PDF berhasil diperbarui dan dimasukkan ke keranjang!');
+        
+        // Reset UI form PDF
+        document.getElementById('pdf-file-input').value = "";
+        document.getElementById('pdf-upload-section').classList.remove('hidden');
+        document.getElementById('pdf-results-section').classList.add('hidden');
+        
+        switchView('cart');
+    } else {
+        alert('Gagal! Produk cetak PDF tidak ditemukan di database server.');
+    }
+}
 
        function renderOrderHistory() {
     const container = document.getElementById('order-history-list');
