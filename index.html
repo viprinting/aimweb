@@ -510,8 +510,17 @@
 
     <!-- Area Hasil & Tombol Keranjang -->
     <div id="pdf-results-section" class="hidden mt-4 space-y-4">
+        
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-            <h3 class="font-bold text-[11px] text-slate-900 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Rincian Halaman Ditemukan</h3>
+            <!-- Daftar File -->
+            <h3 class="font-bold text-[11px] text-slate-900 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Daftar File PDF</h3>
+            <div id="pdf-file-list" class="space-y-2 text-[10px] text-slate-600 mb-5 max-h-40 overflow-y-auto custom-scroll pr-1">
+                <!-- Detail file akan dimuat lewat JS -->
+            </div>
+        
+
+            <!-- Total Kalkulasi Halaman -->
+            <h3 class="font-bold text-[11px] text-slate-900 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Rincian Total Kategori Warna</h3>
             <div class="space-y-2 text-xs text-slate-600">
                 <div class="flex justify-between"><span>Hitam Putih (BW):</span> <strong id="res-bw">0 hal</strong></div>
                 <div class="flex justify-between"><span>Warna Ringan (<= 20%):</span> <strong id="res-light">0 hal</strong></div>
@@ -519,6 +528,19 @@
                 <div class="flex justify-between"><span>Warna Full (> 50%):</span> <strong id="res-heavy">0 hal</strong></div>
             </div>
         </div>
+
+        <!-- Tombol Aksi (Tambah File / File Baru) -->
+        <div class="flex gap-2">
+            <button onclick="tambahFilePdf()" class="flex-1 flex justify-center items-center gap-1.5 bg-amber-50 text-amber-600 font-bold text-[9px] uppercase tracking-widest py-3.5 rounded-xl border border-amber-200 hover:bg-amber-100 transition active:scale-95 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                Tambah File
+            </button>
+            <button onclick="resetFilePdf()" class="flex-1 flex justify-center items-center gap-1.5 bg-slate-50 text-slate-500 font-bold text-[9px] uppercase tracking-widest py-3.5 rounded-xl border border-slate-200 hover:bg-slate-100 hover:text-red-500 transition active:scale-95 shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                File Baru
+            </button>
+        </div>
+
         <button onclick="masukkanPdfKeKeranjang()" class="w-full flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-[11px] uppercase tracking-[0.1em] py-4 rounded-xl hover:bg-slate-800 transition shadow-lg">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
             Masukkan ke Keranjang
@@ -1055,8 +1077,7 @@ function cariProduk(query) {
     renderGrid(hasilCari, 'katalog-grid');
 }
 
-
-  function switchView(viewId, isHistoryEvent = false) {
+function switchView(viewId, isHistoryEvent = false) {
     if (!isHistoryEvent) {
         history.pushState({ page: viewId, category: null }, "", "#" + viewId);
     }
@@ -1067,22 +1088,33 @@ function cariProduk(query) {
     const homeHeader = document.getElementById('home-header');
     if(viewId === 'home') {
         homeHeader.style.display = 'block';
-        if (!isHistoryEvent) backToCategories(true); // Reset ke awal jika tombol home ditekan
+        if (!isHistoryEvent) backToCategories(true); 
     } else {
         homeHeader.style.display = 'none';
     }
     
+    // Reset warna semua tombol navigasi bawah
     document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.classList.remove('text-amber-600');
         btn.classList.add('text-slate-400');
     });
-    document.getElementById(`nav-${viewId}`).classList.remove('text-slate-400');
-    document.getElementById(`nav-${viewId}`).classList.add('text-amber-600');
+    
+    // PERBAIKAN: Cek dulu apakah menu navigasi bawah ada, agar tidak error di halaman PDF
+    const navBtn = document.getElementById(`nav-${viewId}`);
+    if (navBtn) {
+        navBtn.classList.remove('text-slate-400');
+        navBtn.classList.add('text-amber-600');
+    }
     
     if(viewId === 'cart') renderCart();
     if(viewId === 'profile') renderProfile();
     
-    window.scrollTo(0, 0);
+    // PERBAIKAN: Beri jeda sepersekian detik agar tampilan selesai dimuat, lalu scroll ke atas
+    setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        document.documentElement.scrollTop = 0; // Fallback untuk browser lawas
+        document.body.scrollTop = 0; // Fallback untuk iOS/Safari
+    }, 50);
 }
 
 function openCategory(type, isHistoryEvent = false) {
@@ -1203,66 +1235,107 @@ function backToCategories(skipHistory = false) {
             renderCart();
         }
 
-        function handleQtyInput(index, value) {
-            clearTimeout(typingTimer);
-            let newQty = parseInt(value);
-            if (isNaN(newQty) || newQty <= 0) {
-                newQty = 1;
-            }
+ function handleQtyInput(index, value) {
+    clearTimeout(typingTimer);
+    let newQty = parseInt(value);
+    if (isNaN(newQty) || newQty <= 0) {
+        newQty = 1;
+    }
 
-            const item = cart[index];
-            const detail = hitungDetailPromo(item, newQty);
+    const item = cart[index];
+    
+    // Ubah qty asli sementara untuk memastikan kalkulasi global terhadap kategori tepat
+    const originalQty = item.qty;
+    item.qty = newQty; 
 
-            const subtotalEl = document.getElementById(`subtotal-${index}`);
-            if (subtotalEl) {
-                subtotalEl.innerText = `Sub: ${formatIDR(detail.subtotal)}`;
-            }
+    // Kalkulasi untuk produk yang sedang diubah
+    const detail = hitungDetailPromo(item, newQty, index, cart);
 
-            const promoInfoEl = document.getElementById(`promo-info-${index}`);
-            if (promoInfoEl) {
-                promoInfoEl.innerHTML = detail.promoText;
-            }
+    const subtotalEl = document.getElementById(`subtotal-${index}`);
+    if (subtotalEl) {
+        subtotalEl.innerText = `Sub: ${formatIDR(detail.subtotal)}`;
+    }
 
-            const priceDisplayEl = document.getElementById(`price-display-${index}`);
-            if (priceDisplayEl) {
+    const promoInfoEl = document.getElementById(`promo-info-${index}`);
+    if (promoInfoEl) {
+        promoInfoEl.innerHTML = detail.promoText;
+    }
+
+    const priceDisplayEl = document.getElementById(`price-display-${index}`);
+    if (priceDisplayEl) {
+        let pHTML = '';
+        if (detail.qtyPromo > 0 && detail.qtyNormal === 0) {
+            pHTML = `
+                <div class="flex items-center gap-1.5 mt-0.5">
+                    <span class="text-[9px] line-through text-slate-400">${formatIDR(item.harga)}</span>
+                    <span class="text-[11px] font-bold text-amber-600 italic">${formatIDR(item.harga_promo)}</span>
+                </div>`;
+        } else if (detail.qtyPromo > 0 && detail.qtyNormal > 0) {
+            pHTML = `
+                <div class="flex flex-col mt-0.5">
+                    <span class="text-[11px] font-bold text-amber-600 italic">
+                        ${formatIDR(item.harga_promo)} ${item.max_promo ? `<span class="text-[8px] font-bold not-italic text-amber-700 bg-amber-100 px-1 py-0.5 ml-1 rounded">Maks. ${item.max_promo} pcs</span>` : ''}
+                    </span>
+                    <span class="text-[9px] font-bold text-slate-500 italic mt-0.5">${formatIDR(item.harga)} (Harga Normal)</span>
+                </div>`;
+        } else {
+            pHTML = `<div class="text-[11px] font-bold text-slate-900 italic mt-0.5">${formatIDR(item.harga)}</div>`;
+        }
+        priceDisplayEl.innerHTML = pHTML;
+    }
+
+    // Refresh UI produk LAIN yang memiliki kategori sama, karena batas promonya bergeser!
+    cart.forEach((cItem, i) => {
+        if (i !== index && cItem.kategori === item.kategori) {
+            const cDetail = hitungDetailPromo(cItem, cItem.qty, i, cart);
+            
+            const cSubtotalEl = document.getElementById(`subtotal-${i}`);
+            if (cSubtotalEl) cSubtotalEl.innerText = `Sub: ${formatIDR(cDetail.subtotal)}`;
+            
+            const cPromoInfoEl = document.getElementById(`promo-info-${i}`);
+            if (cPromoInfoEl) cPromoInfoEl.innerHTML = cDetail.promoText;
+            
+            const cPriceDisplayEl = document.getElementById(`price-display-${i}`);
+            if (cPriceDisplayEl) {
                 let pHTML = '';
-                if (detail.qtyPromo > 0 && detail.qtyNormal === 0) {
+                if (cDetail.qtyPromo > 0 && cDetail.qtyNormal === 0) {
                     pHTML = `
                         <div class="flex items-center gap-1.5 mt-0.5">
-                            <span class="text-[9px] line-through text-slate-400">${formatIDR(item.harga)}</span>
-                            <span class="text-[11px] font-bold text-amber-600 italic">${formatIDR(item.harga_promo)}</span>
+                            <span class="text-[9px] line-through text-slate-400">${formatIDR(cItem.harga)}</span>
+                            <span class="text-[11px] font-bold text-amber-600 italic">${formatIDR(cItem.harga_promo)}</span>
                         </div>`;
-                } else if (detail.qtyPromo > 0 && detail.qtyNormal > 0) {
+                } else if (cDetail.qtyPromo > 0 && cDetail.qtyNormal > 0) {
                     pHTML = `
                         <div class="flex flex-col mt-0.5">
                             <span class="text-[11px] font-bold text-amber-600 italic">
-    ${formatIDR(item.harga_promo)} ${item.max_promo ? `<span class="text-[8px] font-bold not-italic text-amber-700 bg-amber-100 px-1 py-0.5 ml-1 rounded">Maks. ${item.max_promo} pcs</span>` : ''}
-</span>
-                            <span class="text-[9px] font-bold text-slate-500 italic mt-0.5">${formatIDR(item.harga)} (Harga Normal)</span>
+                                ${formatIDR(cItem.harga_promo)} ${cItem.max_promo ? `<span class="text-[8px] font-bold not-italic text-amber-700 bg-amber-100 px-1 py-0.5 ml-1 rounded">Maks. ${cItem.max_promo} pcs</span>` : ''}
+                            </span>
+                            <span class="text-[9px] font-bold text-slate-500 italic mt-0.5">${formatIDR(cItem.harga)} (Harga Normal)</span>
                         </div>`;
                 } else {
-                    pHTML = `<div class="text-[11px] font-bold text-slate-900 italic mt-0.5">${formatIDR(item.harga)}</div>`;
+                    pHTML = `<div class="text-[11px] font-bold text-slate-900 italic mt-0.5">${formatIDR(cItem.harga)}</div>`;
                 }
-                priceDisplayEl.innerHTML = pHTML;
+                cPriceDisplayEl.innerHTML = pHTML;
             }
-
-            let tempTotal = 0;
-            cart.forEach((cItem, i) => {
-                if (i === index) {
-                    tempTotal += detail.subtotal;
-                } else {
-                    tempTotal += hitungDetailPromo(cItem, cItem.qty).subtotal;
-                }
-            });
-            document.getElementById('cart-total').innerText = formatIDR(tempTotal);
-
-            typingTimer = setTimeout(() => {
-                let delta = newQty - item.qty;
-                if (delta !== 0) {
-                    updateCartQty(index, delta, false); 
-                }
-            }, 800);
         }
+    });
+
+    // Hitung ulang Grand Total
+    let tempTotal = 0;
+    cart.forEach((cItem, i) => {
+        tempTotal += hitungDetailPromo(cItem, cItem.qty, i, cart).subtotal;
+    });
+    document.getElementById('cart-total').innerText = formatIDR(tempTotal);
+
+    item.qty = originalQty; // Kembalikan kembali agar fungsi updateCartQty bisa mendeteksi perubahannya
+
+    typingTimer = setTimeout(() => {
+        let delta = newQty - item.qty;
+        if (delta !== 0) {
+            updateCartQty(index, delta, false); 
+        }
+    }, 800);
+}
 
         async function loadUserDataFromDB(email) {
             try {
@@ -2306,7 +2379,7 @@ function handleAddToCartClick() {
             
             // Gantikan blok pembuatan harga di dalam renderCart() dengan logika ini:
 container.innerHTML = cart.map((item, index) => {
-    const detail = hitungDetailPromo(item, item.qty);
+    const detail = hitungDetailPromo(item, item.qty, index, cart);
     total += detail.subtotal; 
     const daftarGambar = item.gambar.split(',');
     
@@ -2387,32 +2460,53 @@ container.innerHTML = cart.map((item, index) => {
             totalEl.innerText = formatIDR(total);
         }
 
-function hitungDetailPromo(item, currentQty) {
+function hitungDetailPromo(item, currentQty, itemIndex = 0, cartArray = []) {
     let qtyPromo = 0;
     let qtyNormal = 0;
     
-    // Tentukan batas minimal yang harus dibayar dengan harga normal[cite: 1].
-    // Jika min_promo adalah 1 atau tidak ada, kita anggap tidak ada batas minimal (0).
+    // Tentukan batas minimal yang harus dibayar dengan harga normal
     const batasMinNormal = (item.min_promo && item.min_promo > 1) ? item.min_promo : 0;
 
-    // Pastikan produk adalah produk promo dan qty melebihi batas minimal normal[cite: 1]
-    if (item.is_promo && item.harga_promo > 0 && currentQty > batasMinNormal) {
+    // Hitung total qty untuk kategori yang sama di seluruh keranjang
+    let totalKategoriQty = currentQty;
+    let qtyKategoriSebelumnya = 0;
+    
+    if (cartArray && cartArray.length > 0) {
+        totalKategoriQty = cartArray
+            .filter(i => i.kategori === item.kategori)
+            .reduce((sum, i) => sum + i.qty, 0);
         
-        // 1. Hitung berapa qty yang berpotensi mendapatkan promo
-        let potensiQtyPromo = currentQty - batasMinNormal;
+        // Hitung qty dari produk dengan kategori sama yang posisinya SEBELUM produk ini di keranjang
+        for (let i = 0; i < itemIndex; i++) {
+            if (cartArray[i].kategori === item.kategori) {
+                qtyKategoriSebelumnya += cartArray[i].qty;
+            }
+        }
+    }
 
-        // 2. Terapkan batasan Maksimal Promo (jika ada)
+    // Pastikan produk adalah produk promo dan total kategori keranjang melebihi batas minimal
+    if (item.is_promo && item.harga_promo > 0 && totalKategoriQty > batasMinNormal) {
+        
+        // 1. Sisa batas normal yang belum tertutupi oleh produk sebelumnya dalam kategori yang sama
+        let sisaBatasNormal = Math.max(0, batasMinNormal - qtyKategoriSebelumnya);
+
+        // 2. Qty normal untuk produk ini maksimal adalah sisa batas normal tersebut
+        qtyNormal = Math.min(currentQty, sisaBatasNormal);
+        
+        // 3. Sisa qty produk ini berhak mendapatkan harga promo
+        let potensiQtyPromo = currentQty - qtyNormal;
+
+        // 4. Terapkan batasan Maksimal Promo per produk (jika ada)
         if (item.max_promo !== null && item.max_promo > 0) {
             qtyPromo = Math.min(potensiQtyPromo, item.max_promo);
+            // Kembalikan sisa yang melebihi batas max_promo ke harga normal
+            qtyNormal += (potensiQtyPromo - qtyPromo);
         } else {
-            qtyPromo = potensiQtyPromo; // Tanpa batas maksimal
+            qtyPromo = potensiQtyPromo; 
         }
-
-        // 3. Sisa qty otomatis menjadi harga normal (Batas Awal + Kelebihan Maksimal Promo)
-        qtyNormal = currentQty - qtyPromo;
         
     } else {
-        // Jika belum melewati batas minimal atau bukan barang promo, semua harga normal[cite: 1]
+        // Jika belum melewati batas minimal atau bukan barang promo, semua bayar harga normal
         qtyNormal = currentQty;
     }
 
@@ -2420,7 +2514,7 @@ function hitungDetailPromo(item, currentQty) {
     
     let promoText = '';
     
-    // Hanya tampilkan rincian jika HARGA PROMO dan HARGA NORMAL berlaku bersamaan[cite: 1]
+    // Tampilkan rincian jika terdapat pembagian Harga Promo dan Harga Normal pada item ini
     if (qtyPromo > 0 && qtyNormal > 0) {
         promoText = `
             <div class="mt-1.5 bg-amber-50 border border-amber-100 p-1.5 rounded text-[8.5px] text-amber-700 leading-relaxed shadow-sm">
@@ -2457,8 +2551,8 @@ function hitungDetailPromo(item, currentQty) {
                 async (position) => {
                     btn.innerText = "MEMPROSES PESANAN...";
                     try {
-                        const itemsToSave = cart.map(item => {
-                            const detail = hitungDetailPromo(item, item.qty);
+                        const itemsToSave = cart.map((item, index) => {
+    const detail = hitungDetailPromo(item, item.qty, index, cart);
                             return {
                                 ...item,
                                 qty_promo: detail.qtyPromo,
@@ -2599,15 +2693,17 @@ function hitungDetailPromo(item, currentQty) {
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 let hasilPdfGlobal = { bw: 0, light: 0, medium: 0, heavy: 0 };
-let namaFilePdf = [];
+let detailFilePdf = []; // Menyimpan detail nama file dan total halaman
+let isAppendingPdf = false; // Penanda apakah sedang menambah file
 
 document.getElementById('pdf-file-input').addEventListener('change', async (e) => {
     if (e.target.files && e.target.files.length > 0) {
-        await prosesFilePdf(e.target.files);
+        await prosesFilePdf(e.target.files, isAppendingPdf);
+        isAppendingPdf = false; // Reset penanda setelah diproses
     }
 });
 
-async function prosesFilePdf(files) {
+async function prosesFilePdf(files, append = false) {
     const validFiles = Array.from(files).filter(file => file.type === 'application/pdf');
     if (validFiles.length === 0) return alert('Pilih format file PDF.');
 
@@ -2615,8 +2711,11 @@ async function prosesFilePdf(files) {
     document.getElementById('pdf-results-section').classList.add('hidden');
     document.getElementById('pdf-progress-section').classList.remove('hidden');
 
-    hasilPdfGlobal = { bw: 0, light: 0, medium: 0, heavy: 0 };
-    namaFilePdf = [];
+    // Jika tidak sedang "tambah file", reset data dari awal
+    if (!append) {
+        hasilPdfGlobal = { bw: 0, light: 0, medium: 0, heavy: 0 };
+        detailFilePdf = [];
+    }
     
     const canvas = document.getElementById('hidden-pdf-canvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
@@ -2625,12 +2724,15 @@ async function prosesFilePdf(files) {
 
     for (let fIndex = 0; fIndex < validFiles.length; fIndex++) {
         const file = validFiles[fIndex];
-        namaFilePdf.push(file.name);
         
         try {
             const arrayBuffer = await file.arrayBuffer();
             const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
             const totalPages = pdf.numPages;
+            
+            // PERUBAHAN: Simpan detail nama file, total halaman, default rangkap = 1, dan detail warna per-file
+            const fileObj = { nama: file.name, pages: totalPages, rangkap: 1, bw: 0, light: 0, medium: 0, heavy: 0 };
+            detailFilePdf.push(fileObj);
 
             for (let i = 1; i <= totalPages; i++) {
                 const totalProgress = (((fIndex / validFiles.length) + ((i / totalPages) * (1 / validFiles.length))) * 100);
@@ -2638,7 +2740,10 @@ async function prosesFilePdf(files) {
                 progressText.innerText = `Menganalisis: ${file.name} (Hal ${i}/${totalPages})`;
                 
                 const pageData = await analisaPikselPdf(pdf, i, canvas, ctx);
-                hasilPdfGlobal[pageData.category]++;
+                
+                // PERUBAHAN: Hitung warna spesifik untuk file ini
+                fileObj[pageData.category]++;
+                hasilPdfGlobal[pageData.category]++; 
             }
         } catch (err) {
             console.error("Gagal membaca PDF:", err);
@@ -2646,14 +2751,84 @@ async function prosesFilePdf(files) {
         }
     }
 
-    // Tampilkan Hasil
+    renderHasilPdf(); 
+}
+
+// --- Fungsi Control Input Rangkap Per-File ---
+function updateFileRangkap(index, delta) {
+    let val = detailFilePdf[index].rangkap + delta;
+    if (val < 1) val = 1;
+    detailFilePdf[index].rangkap = val;
+    renderHasilPdf(); // Hitung ulang total secara real-time
+}
+
+function handleFileRangkapInput(index, value) {
+    let val = parseInt(value) || 1;
+    if (val < 1) val = 1;
+    detailFilePdf[index].rangkap = val;
+    renderHasilPdf();
+}
+
+
+// --- Fungsi Render Hasil ---
+function renderHasilPdf() {
     document.getElementById('pdf-progress-section').classList.add('hidden');
     document.getElementById('pdf-results-section').classList.remove('hidden');
     
-    document.getElementById('res-bw').innerText = `${hasilPdfGlobal.bw} hal`;
-    document.getElementById('res-light').innerText = `${hasilPdfGlobal.light} hal`;
-    document.getElementById('res-medium').innerText = `${hasilPdfGlobal.medium} hal`;
-    document.getElementById('res-heavy').innerText = `${hasilPdfGlobal.heavy} hal`;
+    // Tampilkan Daftar File beserta input Rangkap Per-File
+    const fileListContainer = document.getElementById('pdf-file-list');
+    if (detailFilePdf.length > 0) {
+        fileListContainer.innerHTML = detailFilePdf.map((f, index) => `
+            <div class="flex flex-col gap-2 bg-slate-50 p-2.5 rounded-lg border border-slate-100 mb-2">
+                <div class="flex justify-between items-center">
+                    <span class="truncate pr-3 font-medium text-slate-700 text-[11px]">${f.nama}</span>
+                    <span class="whitespace-nowrap font-bold text-amber-600 text-[10px]">${f.pages} Hal</span>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+                    <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Jumlah Rangkap:</span>
+                    <div class="flex items-center bg-white border border-slate-200 rounded-lg w-max shadow-sm">
+                        <button onclick="updateFileRangkap(${index}, -1)" class="w-7 h-7 flex items-center justify-center text-slate-500 hover:text-amber-600 active:bg-slate-100 rounded-l-lg font-bold text-lg">-</button>
+                        <input type="number" value="${f.rangkap}" min="1" oninput="handleFileRangkapInput(${index}, this.value)" class="w-8 py-1 text-center text-[10px] font-bold text-slate-900 bg-transparent outline-none no-spin border-x border-slate-200 focus:bg-slate-50 transition-colors">
+                        <button onclick="updateFileRangkap(${index}, 1)" class="w-7 h-7 flex items-center justify-center text-slate-500 hover:text-amber-600 active:bg-slate-100 rounded-r-lg font-bold text-lg">+</button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    // Hitung ulang rincian Total berdasarkan rangkap dari MASING-MASING file
+    let totalBw = 0, totalLight = 0, totalMedium = 0, totalHeavy = 0;
+    detailFilePdf.forEach(f => {
+        totalBw += (f.bw * f.rangkap);
+        totalLight += (f.light * f.rangkap);
+        totalMedium += (f.medium * f.rangkap);
+        totalHeavy += (f.heavy * f.rangkap);
+    });
+    
+    // Tampilkan Total Kalkulasi
+    document.getElementById('res-bw').innerText = `${totalBw} hal`;
+    document.getElementById('res-light').innerText = `${totalLight} hal`;
+    document.getElementById('res-medium').innerText = `${totalMedium} hal`;
+    document.getElementById('res-heavy').innerText = `${totalHeavy} hal`;
+}
+
+
+// Fungsi ketika tombol "Tambah File" ditekan
+function tambahFilePdf() {
+    isAppendingPdf = true; 
+    document.getElementById('pdf-file-input').value = ""; // Hapus state input lama
+    document.getElementById('pdf-file-input').click(); // Buka pop-up pilih file
+}
+
+function resetFilePdf() {
+    hasilPdfGlobal = { bw: 0, light: 0, medium: 0, heavy: 0 };
+    detailFilePdf = [];
+    isAppendingPdf = false;
+    document.getElementById('pdf-file-input').value = "";
+    
+    document.getElementById('pdf-results-section').classList.add('hidden');
+    document.getElementById('pdf-progress-section').classList.add('hidden');
+    document.getElementById('pdf-upload-section').classList.remove('hidden');
 }
 
 async function analisaPikselPdf(pdf, pageNumber, canvas, ctx) {
@@ -2690,65 +2865,57 @@ function masukkanPdfKeKeranjang() {
         return;
     }
 
-    // 1. Mencocokkan data produk dengan hasil kalkulasi SECARA PERSIS (100% Cocok)
-    // PASTIKAN teks di dalam tanda kutip sama persis dengan nama produk di database Anda (gunakan huruf kecil semua)
     const prodBw = listProduk.find(p => p.nama.toLowerCase() === 'print hitam putih a4');
     const prodLight = listProduk.find(p => p.nama.toLowerCase() === 'print warna ringan a4');
     const prodMedium = listProduk.find(p => p.nama.toLowerCase() === 'print warna sedang a4');
     const prodHeavy = listProduk.find(p => p.nama.toLowerCase() === 'print warna full a4');
 
-    // 2. MENGHAPUS DATA LAMA DI KERANJANG (AGAR TIDAK DOUBLE HITUNG)
-    // Kumpulkan ID produk cetak PDF yang valid
     const idsToRemove = [prodBw?.id, prodLight?.id, prodMedium?.id, prodHeavy?.id].filter(Boolean);
 
-    // Loop dari belakang agar index tidak berantakan saat ada item yang di-splice (dihapus)
     for (let i = cart.length - 1; i >= 0; i--) {
-        // Jika item di keranjang cocok dengan ID produk PDF dan tidak punya catatan khusus (concept)
         if (idsToRemove.includes(cart[i].id) && !cart[i].concept) {
-            
-            // Hapus dari database Supabase
-            // Ubah bagian ini (di dalam loop penghapusan cart)
-fetch(`${SUPABASE_URL}/rest/v1/keranjang?id=eq.${cart[i].cartItemId}&brand=eq.${currentUser.brand}`, {
-    method: 'DELETE',
-    headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
-}).catch(err => console.error(err));
-
-            // Hapus dari array cart lokal
+            fetch(`${SUPABASE_URL}/rest/v1/keranjang?id=eq.${cart[i].cartItemId}&brand=eq.${currentUser.brand}`, {
+                method: 'DELETE',
+                headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+            }).catch(err => console.error(err));
             cart.splice(i, 1);
         }
     }
     
-    // Simpan keranjang yang sudah bersih ke localStorage
-    localStorage.setItem('vi_cart', JSON.stringify(cart));
+   localStorage.setItem('vi_cart', JSON.stringify(cart));
 
-    // 3. MEMASUKKAN HASIL HITUNGAN BARU
+    // AMBIL NILAI KALKULASI DARI MASING-MASING FILE PDF BERDASARKAN RANGKAPNYA
+    let totalBw = 0, totalLight = 0, totalMedium = 0, totalHeavy = 0;
+    detailFilePdf.forEach(f => {
+        totalBw += (f.bw * f.rangkap);
+        totalLight += (f.light * f.rangkap);
+        totalMedium += (f.medium * f.rangkap);
+        totalHeavy += (f.heavy * f.rangkap);
+    });
+
     let ditambahkan = false;
     
-    if (hasilPdfGlobal.bw > 0 && prodBw) { 
-        tambahKeKeranjang(prodBw, hasilPdfGlobal.bw, null); 
+    if (totalBw > 0 && prodBw) { 
+        tambahKeKeranjang(prodBw, totalBw, null); 
         ditambahkan = true; 
     }
-    if (hasilPdfGlobal.light > 0 && prodLight) { 
-        tambahKeKeranjang(prodLight, hasilPdfGlobal.light, null); 
+    if (totalLight > 0 && prodLight) { 
+        tambahKeKeranjang(prodLight, totalLight, null); 
         ditambahkan = true; 
     }
-    if (hasilPdfGlobal.medium > 0 && prodMedium) { 
-        tambahKeKeranjang(prodMedium, hasilPdfGlobal.medium, null); 
+
+    if (totalMedium > 0 && prodMedium) { 
+        tambahKeKeranjang(prodMedium, totalMedium, null); 
         ditambahkan = true; 
     }
-    if (hasilPdfGlobal.heavy > 0 && prodHeavy) { 
-        tambahKeKeranjang(prodHeavy, hasilPdfGlobal.heavy, null); 
+    if (totalHeavy > 0 && prodHeavy) { 
+        tambahKeKeranjang(prodHeavy, totalHeavy, null); 
         ditambahkan = true; 
     }
 
     if (ditambahkan) {
-        alert('Hasil kalkulasi PDF berhasil diperbarui dan dimasukkan ke keranjang!');
-        
-        // Reset UI form PDF
-        document.getElementById('pdf-file-input').value = "";
-        document.getElementById('pdf-upload-section').classList.remove('hidden');
-        document.getElementById('pdf-results-section').classList.add('hidden');
-        
+        alert(`Hasil cetak PDF berhasil dimasukkan ke keranjang!`);
+        resetFilePdf(); 
         switchView('cart');
     } else {
         alert('Gagal! Produk cetak PDF tidak ditemukan di database server.');
@@ -3058,8 +3225,18 @@ if (!modalOtp.classList.contains('hidden')) {
             btn.classList.remove('text-amber-600');
             btn.classList.add('text-slate-400');
         });
-        document.getElementById(`nav-${state.page}`).classList.remove('text-slate-400');
-        document.getElementById(`nav-${state.page}`).classList.add('text-amber-600');
+        
+        // PERBAIKAN: Mencegah error saat tombol back HP ditekan dari halaman PDF
+        const navBtn = document.getElementById(`nav-${state.page}`);
+        if (navBtn) {
+            navBtn.classList.remove('text-slate-400');
+            navBtn.classList.add('text-amber-600');
+        }
+        
+        // Memastikan scroll ikut naik ketika tombol back HP ditekan
+        setTimeout(() => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 50);
         
         if(state.page === 'cart') renderCart();
         if(state.page === 'profile') renderProfile();
