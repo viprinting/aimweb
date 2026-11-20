@@ -1937,20 +1937,32 @@ document.getElementById('auth-form-element').reset();
                 if (!response.ok) throw new Error("Gagal mengambil data dari server");
 
                 const data = await response.json();
-                
-                listProduk = data.map(item => ({
-                    id: item.id,
-                    nama: item.nama || "Produk Tanpa Nama",
-                    harga: item.harga,
-                    is_promo: item.is_promo || false,
-                    harga_promo: item.harga_promo,
-                    min_promo: item.min_pemesanan_promo || 1, 
-                    max_promo: item.max_pemesanan_promo || null, 
-                    deskripsi: item.deskripsi || "Detail produk belum tersedia.",
-                    gambar: item.image || "", 
-                    kategori: item.kategori || "Umum",
-                    snk_promo: item.snk_promo || ""
-                }));
+const isMuflih = window.location.hostname === 'muflihprint.vercel.app';
+
+listProduk = data.map(item => {
+    const kategori = (item.kategori || "Umum").toLowerCase();
+    const nama = (item.nama || "Produk Tanpa Nama").toLowerCase();
+    
+    // Deteksi produk undangan (sama seperti logika filter di kode Anda)
+    const isUndangan = kategori.includes('undangan') || nama.includes('undangan') || kategori.includes('premium');
+    
+    // Tambahkan Rp500 jika domain adalah Muflih Print dan produknya adalah undangan
+    const tambahanHarga = (isMuflih && isUndangan) ? 500 : 0;
+
+    return {
+        id: item.id,
+        nama: item.nama || "Produk Tanpa Nama",
+        harga: item.harga ? Number(item.harga) + tambahanHarga : item.harga,
+        is_promo: item.is_promo || false,
+        harga_promo: (item.is_promo && item.harga_promo) ? Number(item.harga_promo) + tambahanHarga : item.harga_promo,
+        min_promo: item.min_pemesanan_promo || 1, 
+        max_promo: item.max_pemesanan_promo || null, 
+        deskripsi: item.deskripsi || "Detail produk belum tersedia.",
+        gambar: item.image || "", 
+        kategori: item.kategori || "Umum",
+        snk_promo: item.snk_promo || ""
+    };
+});
 
                 const jumlahGambarAwal = window.innerWidth <= 768 ? 4 : 8;
                 await preloadImages(listProduk.slice(0, jumlahGambarAwal));
