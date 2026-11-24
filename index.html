@@ -1946,15 +1946,15 @@ listProduk = data.map(item => {
     // Deteksi produk undangan (sama seperti logika filter di kode Anda)
     const isUndangan = kategori.includes('undangan') || nama.includes('undangan') || kategori.includes('premium');
     
-    // Tambahkan Rp500 jika domain adalah Muflih Print dan produknya adalah undangan
-    const tambahanHarga = (isMuflih && isUndangan) ? 500 : 0;
+    // Harga untuk Muflih Print sesuai database, sedangkan VI Printing dikurangi Rp500 untuk kategori undangan
+    const potonganHarga = (!isMuflih && isUndangan) ? 500 : 0;
 
     return {
         id: item.id,
         nama: item.nama || "Produk Tanpa Nama",
-        harga: item.harga ? Number(item.harga) + tambahanHarga : item.harga,
+        harga: item.harga ? Math.max(0, Number(item.harga) - potonganHarga) : item.harga,
         is_promo: item.is_promo || false,
-        harga_promo: (item.is_promo && item.harga_promo) ? Number(item.harga_promo) + tambahanHarga : item.harga_promo,
+        harga_promo: (item.is_promo && item.harga_promo) ? Math.max(0, Number(item.harga_promo) - potonganHarga) : item.harga_promo,
         min_promo: item.min_pemesanan_promo || 1, 
         max_promo: item.max_pemesanan_promo || null, 
         deskripsi: item.deskripsi || "Detail produk belum tersedia.",
