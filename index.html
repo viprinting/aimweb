@@ -3,15 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <script>
+   <script>
     // Eksekusi instan sebelum browser menggambar apapun di layar
-    if (window.location.hostname === 'muflihprint.vercel.app') {
-        document.documentElement.classList.add('is-muflih');
-        document.title = "Muflih Print - Cetak Hemat, Hasil Tetap Berkualitas";
-    } else {
-        document.documentElement.classList.add('is-vip');
-        document.title = "VI Printing - Cepat Dicetak Siap Disebar";
-    }
+    document.documentElement.classList.add('is-aim');
+    document.title = "AIM KREASI - Percetakan & Desain";
 </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -23,19 +18,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
      <style>
     
-    :root {
-        --primary: #1e293b;
+   :root {
+        --primary: #064e3b;
+        --primary-mid: #047857;
+        --primary-leaf: #15803d;
         --accent: #d4af37;
-        --accent-light: #f59e0b;
+        --accent-light: #eab308;
+        --ivory: #fffbeb;
     }
 
     body { 
         font-family: 'Plus Jakarta Sans', sans-serif; 
-        background-color: #f8fafc;
+        background-color: #fffbeb;
         -webkit-tap-highlight-color: transparent;
-        color: #1e293b;
+        color: #064e3b;
         margin: 0;
         overflow-x: hidden;
+    }
+
+    /* Gaya Tipografi & Kapsul Tagline AIM KREASI */
+    .aim-brand-title {
+        background: linear-gradient(180deg, #15803d 0%, #047857 45%, #064e3b 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 1px 1px rgba(6, 78, 59, 0.15));
+    }
+
+    .aim-tagline-pill {
+        background: linear-gradient(180deg, #047857 0%, #064e3b 100%);
+        border: 1.5px solid #d4af37;
+        box-shadow: 0 0 0 1px rgba(234, 179, 8, 0.35), 0 2px 6px rgba(6, 78, 59, 0.25);
+        border-radius: 9999px;
     }
 
     .no-spin::-webkit-inner-spin-button,
@@ -68,47 +81,54 @@
         position: relative;
         z-index: 1;
         transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-        color: #64748b;
+        color: #064e3b;
+        opacity: 0.75;
         white-space: nowrap;
         letter-spacing: 0.05em;
     }
-    .filter-btn.active { color: #ffffff !important; }
+    .filter-btn.active { 
+        color: #fffbeb !important; 
+        opacity: 1;
+    }
     
     .active-pill {
         position: absolute;
         transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-        background: #0f172a;
+        background: linear-gradient(135deg, #064e3b 0%, #047857 60%, #15803d 100%);
+        border: 1px solid #d4af37;
+        box-shadow: 0 2px 8px rgba(6, 78, 59, 0.25);
         border-radius: 8px;
         z-index: 0;
     }
 
     .product-card {
         transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-        border: 1px solid transparent;
-        background: #fff;
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
         border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        box-shadow: 0 2px 10px rgba(6, 78, 59, 0.04);
     }
     .product-card:hover {
         transform: translateY(-8px);
-        box-shadow: 0 20px 40px -15px rgba(0,0,0,0.1);
+        border-color: #d4af37;
+        box-shadow: 0 20px 40px -15px rgba(6, 78, 59, 0.14);
     }
-
-    /* Sembunyikan elemen Muflih jika domainnya VIP, dan sebaliknya */
-.is-vip .only-muflih { display: none !important; }
-.is-muflih .only-vip { display: none !important; }
     
     .image-container {
         aspect-ratio: 4 / 5;
         overflow: hidden;
-        background: #f8fafc;
+        background: #ffffff;
         position: relative;
     }
     .image-container img { transition: transform 0.8s ease; }
     .product-card:hover .image-container img { transform: scale(1.05); }
 
-    .promo-tag { background: #0f172a; color: #d4af37; border: 1px solid #d4af37; }
+    .promo-tag { 
+        background: linear-gradient(135deg, #064e3b 0%, #047857 100%); 
+        color: #eab308; 
+        border: 1px solid #d4af37; 
+    }
 
     #filter-wrapper::-webkit-scrollbar { display: none; }
     #filter-wrapper { -ms-overflow-style: none; scrollbar-width: none; }
@@ -171,65 +191,57 @@
 </style>
 </head>
 
-<body class="bg-slate-50">
+<body class="bg-[#fffbeb] text-[#064e3b]">
 
     <div class="pb-[70px]">
         
-        <header id="home-header" class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm transition-all">
-            <div class="max-w-7xl mx-auto px-4 py-3 md:px-6 md:py-6">
+        <header id="home-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-lg border-b border-[#d4af37]/40 shadow-sm transition-all">
+            <div class="max-w-7xl mx-auto px-4 py-3 md:px-6 md:py-5">
                 <div class="flex flex-col gap-3 md:gap-5">
                     <div class="flex items-center justify-between">
-    <div class="flex items-center space-x-3">
-        
-        <!-- VERSI VI PRINTING (Hanya muncul di domain VIP) -->
-        <div class="only-vip flex items-center space-x-3">
-            <div class="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-sm overflow-hidden bg-transparent">
-                <img src="./logo-vip.png" alt="Logo VI Printing" class="w-full h-full object-contain">
-            </div>
-            <div>
-                <h1 class="text-lg md:text-2xl font-bold tracking-[0.2em] uppercase text-slate-900 leading-none">VI <span class="text-amber-600">PRINTING</span></h1>
-                <p class="slogan-font text-[6px] md:text-[8.5px] uppercase text-slate-400 font-medium italic mt-1.5 border-l border-amber-500/30 pl-2 md:pl-3">CEPAT DICETAK SIAP DISEBAR</p>
-            </div>
-        </div>
-
-        <!-- VERSI MUFLIH PRINT (Hanya muncul di domain Muflih) -->
-        <div class="only-muflih flex items-center space-x-3">
-            <div class="w-10 h-10 md:w-14 md:h-14 flex items-center justify-center rounded-sm overflow-hidden bg-transparent">
-                <img src="./logo-muflih.png" alt="Logo Muflih Print" class="w-full h-full object-contain">
-            </div>
-            <div>
-                <h1 class="text-lg md:text-2xl font-bold tracking-[0.2em] uppercase text-slate-900 leading-none">MUFLIH <span class="text-amber-600">PRINT</span></h1>
-                <p class="slogan-font text-[6px] md:text-[8.5px] uppercase text-slate-400 font-medium italic mt-1.5 border-l border-amber-500/30 pl-2 md:pl-3">CETAK HEMAT, HASIL TETAP BERKUALITAS</p>
-            </div>
-        </div>
-
-    </div>
-</div>
+                        <!-- IDENTITAS LOGO AIM KREASI -->
+                        <div class="flex items-center space-x-3 md:space-x-4">
+                            <div class="w-11 h-11 md:w-14 md:h-14 flex items-center justify-center rounded-xl overflow-hidden bg-[#fffbeb] border border-[#d4af37]/60 p-1 shadow-sm shrink-0">
+                                <img src="./logo-aim.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" alt="Logo AIM KREASI" class="w-full h-full object-contain">
+                                <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-[#064e3b] to-[#15803d] text-[#eab308] font-extrabold text-xl md:text-2xl rounded-lg">A</div>
+                            </div>
+                            <div class="inline-flex flex-col items-stretch">
+                                <h1 class="aim-brand-title text-lg md:text-2xl font-extrabold tracking-[0.12em] uppercase leading-none text-center">
+                                    AIM KREASI
+                                </h1>
+                                <div class="aim-tagline-pill mt-1.5 px-3 py-0.5 md:px-4 md:py-1 flex items-center justify-center">
+                                    <p class="text-[8px] md:text-[10.5px] text-white font-bold italic tracking-wider leading-none whitespace-nowrap">
+                                        Percetakan &amp; Desain
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
                     <!-- Filter Kategori (Hanya muncul saat Katalog Undangan aktif) -->
                     <div class="relative" id="filter-undangan-container" style="display: none;">
                         
                         <!-- BANNER INFO BONUS UNDANGAN -->
-                        <div class="flex items-center justify-between bg-amber-50 border border-amber-200/60 rounded-lg p-2.5 mb-2.5 animate-in fade-in slide-in-from-top-2">
+                        <div class="flex items-center justify-between bg-[#fffbeb] border border-[#d4af37]/60 rounded-lg p-2.5 mb-2.5 animate-in fade-in slide-in-from-top-2">
                             <div class="flex items-center gap-2">
-                                <span class="flex items-center justify-center w-5 h-5 rounded-full bg-amber-100 text-amber-600 shrink-0">🎁</span>
-                                <p class="text-[9px] md:text-[10px] text-amber-800 font-medium leading-tight">
+                                <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#064e3b] text-[#eab308] text-[10px] shrink-0 border border-[#d4af37]">🎁</span>
+                                <p class="text-[9px] md:text-[10px] text-[#064e3b] font-medium leading-tight">
                                     Info detail mengenai <span class="font-bold">Bonus Tambahan Cetak Undangan</span>, silakan hubungi admin.
                                 </p>
                             </div>
-                            <button onclick="hubungiAdmin('produk', 'Info Bonus Undangan')" class="ml-2 shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-[8px] md:text-[9px] font-bold uppercase px-2 py-1.5 rounded transition-colors shadow-sm whitespace-nowrap">
+                            <button onclick="hubungiAdmin('produk', 'Info Bonus Undangan')" class="ml-2 shrink-0 bg-[#064e3b] hover:bg-[#047857] text-[#fffbeb] border border-[#d4af37] text-[8px] md:text-[9px] font-bold uppercase px-2.5 py-1.5 rounded transition-colors shadow-sm whitespace-nowrap">
                                 Chat Admin
                             </button>
                         </div>
                         <!-- END BANNER INFO BONUS UNDANGAN -->
 
-                        <nav id="filter-wrapper" class="relative flex items-center bg-slate-100/50 p-1 rounded-lg overflow-x-auto no-scrollbar border border-slate-200">
+                        <nav id="filter-wrapper" class="relative flex items-center bg-[#fffbeb] p-1 rounded-lg overflow-x-auto no-scrollbar border border-[#d4af37]/40">
                             <div id="active-indicator" class="active-pill"></div>
                             <button onclick="filterData('Semua', this)" class="filter-btn px-4 py-1.5 text-[9px] md:text-[10px] font-bold uppercase active">Semua</button>
                             <button onclick="filterData('Basic', this)" class="filter-btn px-4 py-1.5 text-[9px] md:text-[10px] font-bold uppercase">Basic</button>
                             <button onclick="filterData('Premium', this)" class="filter-btn px-4 py-1.5 text-[9px] md:text-[10px] font-bold uppercase">Premium</button>
                             <button onclick="filterData('Exclusive', this)" class="filter-btn px-4 py-1.5 text-[9px] md:text-[10px] font-bold uppercase">Exclusive</button>
-                            <button onclick="filterData('Promo', this)" class="filter-btn px-4 py-1.5 text-[9px] md:text-[10px] font-bold uppercase text-amber-600">Promo</button>
+                            <button onclick="filterData('Promo', this)" class="filter-btn px-4 py-1.5 text-[9px] md:text-[10px] font-bold uppercase text-[#b45309]">Promo</button>
                         </nav>
                     </div>
                 </div>
@@ -239,18 +251,18 @@
 
         <main id="view-home" class="view-section active max-w-7xl mx-auto px-4 py-6 md:px-6 md:py-8 bg-white min-h-screen">   
             <!-- BANNER ULASAN GOOGLE MAPS -->
-<a id="google-review-link" href="https://g.page/r/CUZNHVBbqmlfEBM/review" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between bg-white border border-slate-200 p-4 rounded-2xl shadow-sm hover:shadow-xl hover:border-amber-500 transition-all duration-300 mb-2 w-full max-w-2xl mx-auto animate-in fade-in slide-in-from-top-4">
+<a id="google-review-link" href="https://g.page/r/CUZNHVBbqmlfEBM/review" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between bg-[#fffbeb] border border-[#d4af37]/50 p-4 rounded-2xl shadow-sm hover:shadow-xl hover:border-[#d4af37] transition-all duration-300 mb-2 w-full max-w-2xl mx-auto animate-in fade-in slide-in-from-top-4">
     <div class="flex items-center gap-4">
-        <div class="w-12 h-12 bg-slate-50 border border-slate-100 rounded-full flex items-center justify-center group-hover:bg-amber-50 group-hover:scale-110 transition-all duration-300 shrink-0">
+        <div class="w-12 h-12 bg-white border border-[#d4af37]/40 rounded-full flex items-center justify-center group-hover:bg-[#064e3b] group-hover:scale-110 transition-all duration-300 shrink-0">
             <!-- SVG Ikon Bintang Google -->
-            <svg class="w-6 h-6 text-amber-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
+            <svg class="w-6 h-6 text-[#eab308]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>
         </div>
         <div>
-            <h4 class="text-[11px] md:text-xs font-bold text-slate-900 uppercase tracking-widest mb-0.5">Puas Dengan Layanan Kami?</h4>
-            <p class="text-[9px] md:text-[10px] text-slate-500 uppercase tracking-wider">Bantu berikan ulasan di Google Maps</p>
+            <h4 class="text-[11px] md:text-xs font-bold text-[#064e3b] uppercase tracking-widest mb-0.5">Puas Dengan Layanan Kami?</h4>
+            <p class="text-[9px] md:text-[10px] text-[#047857] uppercase tracking-wider">Bantu berikan ulasan di Google Maps</p>
         </div>
     </div>
-    <div class="w-8 h-8 rounded-full bg-slate-50 text-slate-400 flex items-center justify-center shrink-0 group-hover:bg-amber-500 group-hover:text-white transition-colors border border-slate-100 group-hover:border-amber-500">
+    <div class="w-8 h-8 rounded-full bg-white text-[#064e3b] flex items-center justify-center shrink-0 group-hover:bg-[#064e3b] group-hover:text-[#eab308] transition-colors border border-[#d4af37]/50">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
     </div>
 </a>
@@ -258,53 +270,53 @@
 
             <!-- TOMBOL PILIHAN KATEGORI AWAL -->
             <div id="category-selector" class="flex flex-col items-center justify-center flex-grow py-8 md:py-16 px-4 animate-in fade-in duration-500">
-                <h2 class="text-xl md:text-3xl font-bold serif-font text-slate-900 mb-2 text-center uppercase tracking-widest">Pilih Kategori</h2>
-                <p class="text-[10px] md:text-xs text-slate-500 mb-8 text-center uppercase tracking-wider">Silakan pilih jenis produk yang ingin Anda lihat</p>
+                <h2 class="text-xl md:text-3xl font-bold serif-font text-[#064e3b] mb-2 text-center uppercase tracking-widest">Pilih Kategori</h2>
+                <p class="text-[10px] md:text-xs text-[#047857] mb-8 text-center uppercase tracking-wider">Silakan pilih jenis produk yang ingin Anda lihat</p>
                 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full max-w-2xl">
                     <!-- Tombol Undangan -->
-                    <button onclick="openCategory('undangan')" class="group relative overflow-hidden rounded-2xl bg-slate-900 p-8 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 border border-slate-800">
-                        <div class="absolute inset-0 bg-gradient-to-br from-amber-600/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"></div>
+                    <button onclick="openCategory('undangan')" class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#064e3b] via-[#047857] to-[#15803d] p-8 shadow-xl hover:shadow-2xl transition-all hover:-translate-y-1 border-2 border-[#d4af37]">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#d4af37]/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"></div>
                         <div class="relative z-10 flex flex-col items-center">
-                            <div class="w-16 h-16 bg-white/10 text-amber-500 rounded-full flex items-center justify-center mb-4 backdrop-blur-sm border border-white/5">
+                            <div class="w-16 h-16 bg-white/10 text-[#eab308] rounded-full flex items-center justify-center mb-4 backdrop-blur-sm border border-[#d4af37]/40">
                                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 19v-8.93a2 2 0 01.89-1.664l7-4.666a2 2 0 012.22 0l7 4.666A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-1.14.76a2 2 0 01-2.22 0l-1.14-.76"></path></svg>
                             </div>
                             <h3 class="text-white font-bold text-[13px] md:text-base uppercase tracking-widest mb-2">Katalog Undangan</h3>
-                            <p class="text-slate-400 text-[9px] md:text-[10px] text-center leading-relaxed">Berbagai pilihan desain undangan pernikahan elegan & mewah</p>
+                            <p class="text-emerald-100/90 text-[9px] md:text-[10px] text-center leading-relaxed">Berbagai pilihan desain undangan pernikahan elegan & mewah</p>
                         </div>
                     </button>
                     
                     <!-- Tombol Jasa & ATK -->
-                    <button onclick="openCategory('tambahan')" class="group relative overflow-hidden rounded-2xl bg-white border border-slate-200 p-8 shadow-sm hover:shadow-xl hover:border-amber-500 transition-all hover:-translate-y-1">
-                        <div class="absolute inset-0 bg-gradient-to-br from-slate-50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"></div>
+                    <button onclick="openCategory('tambahan')" class="group relative overflow-hidden rounded-2xl bg-[#fffbeb] border border-[#d4af37]/60 p-8 shadow-sm hover:shadow-xl hover:border-[#047857] transition-all hover:-translate-y-1">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-50/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"></div>
                         <div class="relative z-10 flex flex-col items-center">
-                            <div class="w-16 h-16 bg-slate-50 text-slate-400 group-hover:text-amber-600 group-hover:bg-amber-50 rounded-full flex items-center justify-center mb-4 transition-colors border border-slate-100">
+                            <div class="w-16 h-16 bg-white text-[#047857] group-hover:text-[#eab308] group-hover:bg-[#064e3b] rounded-full flex items-center justify-center mb-4 transition-colors border border-[#d4af37]/50">
                                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
                             </div>
-                            <h3 class="text-slate-900 font-bold text-[13px] md:text-base uppercase tracking-widest mb-2">Jasa & ATK</h3>
-                            <p class="text-slate-500 text-[9px] md:text-[10px] text-center leading-relaxed">Produk tambahan, alat tulis kantor & jasa cetak lainnya</p>
+                            <h3 class="text-[#064e3b] font-bold text-[13px] md:text-base uppercase tracking-widest mb-2">Jasa & ATK</h3>
+                            <p class="text-[#047857] text-[9px] md:text-[10px] text-center leading-relaxed">Produk tambahan, alat tulis kantor & jasa cetak lainnya</p>
                         </div>
                     </button>
 
                     <!-- Tombol Cetak PDF -->
-<button onclick="switchView('pdf')" class="group relative overflow-hidden rounded-2xl bg-blue-50 border border-blue-200 p-8 shadow-sm hover:shadow-xl hover:border-blue-500 transition-all hover:-translate-y-1">
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-100 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"></div>
-    <div class="relative z-10 flex flex-col items-center">
-        <div class="w-16 h-16 bg-blue-100 text-blue-600 group-hover:text-white group-hover:bg-blue-600 rounded-full flex items-center justify-center mb-4 transition-colors border border-blue-200">
-            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        </div>
-        <h3 class="text-slate-900 font-bold text-[13px] md:text-base uppercase tracking-widest mb-2">Cetak PDF</h3>
-        <p class="text-slate-500 text-[9px] md:text-[10px] text-center leading-relaxed">Upload PDF, hitung warna otomatis & cetak</p>
-    </div>
-</button>
+                    <button onclick="switchView('pdf')" class="group relative overflow-hidden rounded-2xl bg-white border border-[#047857]/40 p-8 shadow-sm hover:shadow-xl hover:border-[#d4af37] transition-all hover:-translate-y-1">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#fffbeb] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out"></div>
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-16 h-16 bg-[#064e3b]/10 text-[#064e3b] group-hover:text-[#fffbeb] group-hover:bg-[#15803d] rounded-full flex items-center justify-center mb-4 transition-colors border border-[#047857]/30">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            </div>
+                            <h3 class="text-[#064e3b] font-bold text-[13px] md:text-base uppercase tracking-widest mb-2">Cetak PDF</h3>
+                            <p class="text-[#047857] text-[9px] md:text-[10px] text-center leading-relaxed">Upload PDF, hitung warna otomatis & cetak</p>
+                        </div>
+                    </button>
                 </div>
             </div>
 
             <!-- CONTAINER DAFTAR PRODUK (Tersembunyi di awal) -->
             <div id="product-list-container" class="hidden animate-in fade-in duration-500">
-                <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-3">
-                    <h2 id="kategori-title" class="text-lg md:text-xl font-bold serif-font text-slate-900 uppercase tracking-widest">Katalog Produk</h2>
-                    <button onclick="backToCategories()" class="flex items-center gap-1.5 text-[9px] md:text-[10px] font-bold text-slate-500 hover:text-amber-600 uppercase tracking-widest transition-colors bg-slate-100 hover:bg-amber-50 px-3 py-1.5 rounded-full shrink-0">
+                <div class="flex items-center justify-between mb-4 border-b border-[#d4af37]/40 pb-3">
+                    <h2 id="kategori-title" class="text-lg md:text-xl font-bold serif-font text-[#064e3b] uppercase tracking-widest">Katalog Produk</h2>
+                    <button onclick="backToCategories()" class="flex items-center gap-1.5 text-[9px] md:text-[10px] font-bold text-[#064e3b] hover:text-[#eab308] uppercase tracking-widest transition-colors bg-[#fffbeb] border border-[#d4af37]/50 hover:bg-[#064e3b] px-3 py-1.5 rounded-full shrink-0">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                         Kembali
                     </button>
@@ -315,8 +327,8 @@
     <input type="text" id="search-product" 
            oninput="cariProduk(this.value); document.getElementById('clear-search').classList.toggle('hidden', this.value === '')" 
            placeholder="Cari nama produk..." 
-           class="w-full border border-slate-200 p-3 pl-10 pr-10 text-xs rounded-xl focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition bg-slate-50">
-    
+           class="w-full border border-[#d4af37]/50 p-3 pl-10 pr-10 text-xs rounded-xl focus:border-[#047857] focus:ring-1 focus:ring-[#047857] outline-none transition bg-[#fffbeb]/70 text-[#064e3b]">
+           
     <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
     </svg>
@@ -338,57 +350,57 @@
         </main>
 
         <main id="view-cart" class="view-section max-w-2xl mx-auto px-4 py-6 min-h-screen pb-40">
-            <h2 class="text-xl serif-font font-bold text-slate-900 mb-6 uppercase tracking-widest border-b border-slate-200 pb-3">Keranjang Belanja</h2>
+            <h2 class="text-xl serif-font font-bold text-[#064e3b] mb-6 uppercase tracking-widest border-b border-[#d4af37]/40 pb-3">Keranjang Belanja</h2>
             
             <div id="cart-container" class="space-y-4">
-                <div class="text-center py-20 text-slate-400">
-                    <svg class="w-12 h-12 mx-auto mb-3 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                <div class="text-center py-20 text-[#047857]/60">
+                    <svg class="w-12 h-12 mx-auto mb-3 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                     <p class="text-[10px] uppercase tracking-widest font-bold">Keranjang masih kosong</p>
                 </div>
             </div>
 
-            <div id="checkout-summary" class="hidden fixed bottom-[65px] left-0 w-full bg-white border-t border-slate-200 p-4 shadow-[0_-10px_20px_rgba(0,0,0,0.03)] z-30">
+            <div id="checkout-summary" class="hidden fixed bottom-[65px] left-0 w-full bg-white border-t border-[#d4af37]/50 p-4 shadow-[0_-10px_20px_rgba(6,78,59,0.06)] z-30">
                 <div class="max-w-2xl mx-auto flex justify-between items-center mb-3">
-                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Total Pembayaran</span>
-                    <span id="cart-total" class="text-lg font-bold text-amber-600 italic">Rp 0</span>
+                    <span class="text-[10px] font-bold text-[#064e3b] uppercase tracking-wider">Total Pembayaran</span>
+                    <span id="cart-total" class="text-lg font-bold text-[#b45309] italic">Rp 0</span>
                 </div>
-                <button onclick="mulaiVerifikasiCheckout()" class="w-full max-w-2xl mx-auto block bg-slate-900 text-white font-bold uppercase tracking-[0.2em] text-[11px] py-3.5 rounded-lg hover:bg-slate-800 transition active:scale-[0.98]">
-    Konfirmasi Pesanan (COD)
-</button>
+                <button onclick="mulaiVerifikasiCheckout()" class="w-full max-w-2xl mx-auto block bg-gradient-to-r from-[#064e3b] to-[#047857] text-white border border-[#d4af37] font-bold uppercase tracking-[0.2em] text-[11px] py-3.5 rounded-lg hover:from-[#047857] hover:to-[#15803d] transition active:scale-[0.98] shadow-lg shadow-emerald-900/20">
+                    Konfirmasi Pesanan (COD)
+                </button>
             </div>
         </main>
 
         <main id="view-profile" class="view-section max-w-xl mx-auto px-4 py-6 min-h-screen">
           <!-- Auth Section (Login / Daftar) -->
-            <div id="auth-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mt-4">
-                <div class="w-12 h-12 bg-slate-900 text-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <div id="auth-section" class="bg-white rounded-2xl shadow-sm border border-[#d4af37]/50 p-6 md:p-8 mt-4">
+                <div class="w-12 h-12 bg-[#064e3b] text-[#eab308] border border-[#d4af37] rounded-full flex items-center justify-center mx-auto mb-4 shadow-md">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 </div>
                 
-                <h2 id="auth-title" class="text-xl serif-font font-bold text-slate-900 mb-1 text-center uppercase tracking-widest">Login Member</h2>
-                <p id="auth-subtitle" class="text-[10px] text-slate-500 mb-6 text-center uppercase tracking-widest">Masuk untuk melanjutkan pesanan</p>
+                <h2 id="auth-title" class="text-xl serif-font font-bold text-[#064e3b] mb-1 text-center uppercase tracking-widest">Login Member</h2>
+                <p id="auth-subtitle" class="text-[10px] text-[#047857] mb-6 text-center uppercase tracking-widest">Masuk untuk melanjutkan pesanan</p>
                 
                 <form id="auth-form-element" onsubmit="handleAuthSubmit(event)" class="space-y-4">
                     <div id="field-name" class="hidden">
-                        <label class="block text-[10px] font-bold text-slate-900 uppercase tracking-wider mb-1.5">Nama Lengkap</label>
-                        <input type="text" id="reg-name" placeholder="Nama Anda" class="w-full border border-slate-200 p-3 text-sm rounded-lg focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition bg-slate-50">
+                        <label class="block text-[10px] font-bold text-[#064e3b] uppercase tracking-wider mb-1.5">Nama Lengkap</label>
+                        <input type="text" id="reg-name" placeholder="Nama Anda" class="w-full border border-[#d4af37]/50 p-3 text-sm rounded-lg focus:border-[#047857] focus:ring-1 focus:ring-[#047857] outline-none transition bg-[#fffbeb]/50">
                     </div>
 
                     <div>
-                        <label id="label-identifier" class="block text-[10px] font-bold text-slate-900 uppercase tracking-wider mb-1.5">Email atau Nomor WhatsApp</label>
-                        <input type="text" id="auth-identifier" required placeholder="email@gmail.com atau 08123456..." class="w-full border border-slate-200 p-3 text-sm rounded-lg focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition bg-slate-50">
+                        <label id="label-identifier" class="block text-[10px] font-bold text-[#064e3b] uppercase tracking-wider mb-1.5">Email atau Nomor WhatsApp</label>
+                        <input type="text" id="auth-identifier" required placeholder="email@gmail.com atau 08123456..." class="w-full border border-[#d4af37]/50 p-3 text-sm rounded-lg focus:border-[#047857] focus:ring-1 focus:ring-[#047857] outline-none transition bg-[#fffbeb]/50">
                     </div>
 
                     <div id="field-wa" class="hidden">
-                        <label class="block text-[10px] font-bold text-slate-900 uppercase tracking-wider mb-1.5">Nomor WhatsApp</label>
-                        <input type="tel" id="reg-wa" placeholder="08123456..." class="w-full border border-slate-200 p-3 text-sm rounded-lg focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition bg-slate-50">
+                        <label class="block text-[10px] font-bold text-[#064e3b] uppercase tracking-wider mb-1.5">Nomor WhatsApp</label>
+                        <input type="tel" id="reg-wa" placeholder="08123456..." class="w-full border border-[#d4af37]/50 p-3 text-sm rounded-lg focus:border-[#047857] focus:ring-1 focus:ring-[#047857] outline-none transition bg-[#fffbeb]/50">
                     </div>
 
                     <div>
-                        <label class="block text-[10px] font-bold text-slate-900 uppercase tracking-wider mb-1.5">Password</label>
+                        <label class="block text-[10px] font-bold text-[#064e3b] uppercase tracking-wider mb-1.5">Password</label>
                         <div class="relative">
-                            <input type="password" id="auth-password" required placeholder="••••••••" class="w-full border border-slate-200 p-3 pr-10 text-sm rounded-lg focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition bg-slate-50">
-                            <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-amber-600 transition-colors cursor-pointer">
+                            <input type="password" id="auth-password" required placeholder="••••••••" class="w-full border border-[#d4af37]/50 p-3 pr-10 text-sm rounded-lg focus:border-[#047857] focus:ring-1 focus:ring-[#047857] outline-none transition bg-[#fffbeb]/50">
+                            <button type="button" onclick="togglePassword()" class="absolute inset-y-0 right-0 pr-3 flex items-center text-[#047857] hover:text-[#d4af37] transition-colors cursor-pointer">
                                 <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
@@ -396,48 +408,48 @@
                             </button>
                         </div>
                         <div id="forgot-password-container" class="text-right mt-1.5">
-                            <button type="button" onclick="hubungiAdmin('lupa_password')" class="text-[9px] text-slate-400 hover:text-amber-600 font-medium transition-colors">
+                            <button type="button" onclick="hubungiAdmin('lupa_password')" class="text-[9px] text-[#047857] hover:text-[#b45309] font-medium transition-colors">
                                 Lupa Password? <span class="underline">Hubungi Admin</span>
                             </button>
                         </div>
                     </div>
 
-                    <button type="submit" id="auth-submit-btn" class="w-full bg-amber-600 text-white font-bold uppercase tracking-[0.2em] text-[11px] py-4 rounded-lg hover:bg-amber-700 transition mt-6 shadow-lg shadow-amber-500/30">
+                    <button type="submit" id="auth-submit-btn" class="w-full bg-gradient-to-r from-[#064e3b] to-[#15803d] text-white border border-[#d4af37] font-bold uppercase tracking-[0.2em] text-[11px] py-4 rounded-lg hover:from-[#047857] hover:to-[#064e3b] transition mt-6 shadow-lg shadow-emerald-900/25">
                         Masuk
                     </button>
                 </form>
 
-                <div class="mt-5 text-center border-t border-slate-100 pt-4">
-                    <p id="auth-toggle-text" class="text-[10px] text-slate-500 uppercase tracking-wider">
-                        Belum punya akun? <button type="button" onclick="toggleAuthMode()" class="text-amber-600 font-bold hover:underline ml-1">Daftar sekarang</button>
+                <div class="mt-5 text-center border-t border-[#d4af37]/30 pt-4">
+                    <p id="auth-toggle-text" class="text-[10px] text-slate-600 uppercase tracking-wider">
+                        Belum punya akun? <button type="button" onclick="toggleAuthMode()" class="text-[#047857] font-bold hover:underline ml-1">Daftar sekarang</button>
                     </p>
                 </div>
             </div>
 
             <!-- Detail Profil -->
             <div id="profile-details" class="hidden space-y-5 mt-2">
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-20 bg-slate-900"></div>
+                <div class="bg-white rounded-2xl shadow-sm border border-[#d4af37]/50 p-6 text-center relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-20 bg-gradient-to-r from-[#064e3b] via-[#047857] to-[#15803d] border-b-2 border-[#d4af37]"></div>
                     
                     <div class="relative w-24 h-24 mx-auto mb-3 mt-4 z-10">
-                        <img id="profile-avatar" src="https://placehold.co/200x200/f8fafc/1e293b?text=Foto" class="w-full h-full rounded-full object-cover border-4 border-white shadow-md bg-white">
-                        <label for="avatar-input" class="absolute bottom-0 right-0 bg-amber-500 text-white p-2.5 rounded-full cursor-pointer shadow-lg hover:bg-amber-600 transition border-2 border-white">
+                        <img id="profile-avatar" src="https://placehold.co/200x200/fffbeb/064e3b?text=Foto" class="w-full h-full rounded-full object-cover border-4 border-[#fffbeb] shadow-md bg-white">
+                        <label for="avatar-input" class="absolute bottom-0 right-0 bg-[#064e3b] text-[#eab308] p-2.5 rounded-full cursor-pointer shadow-lg hover:bg-[#047857] transition border-2 border-[#d4af37]">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                         </label>
                         <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
                     </div>
                     
-                    <h3 id="prof-name" class="font-bold text-lg text-slate-900 uppercase tracking-widest">Nama User</h3>
+                    <h3 id="prof-name" class="font-bold text-lg text-[#064e3b] uppercase tracking-widest">Nama User</h3>
                     <p id="prof-email" class="text-xs text-slate-500 mb-1">email@gmail.com</p>
-                    <div class="inline-flex items-center gap-1.5 bg-green-50 text-green-700 px-3 py-1 rounded-full text-[10px] font-bold mt-1">
+                    <div class="inline-flex items-center gap-1.5 bg-emerald-50 text-[#064e3b] border border-emerald-200 px-3 py-1 rounded-full text-[10px] font-bold mt-1">
                         <span id="prof-wa">08123</span>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+                <div class="bg-white rounded-2xl shadow-sm border border-[#d4af37]/50 p-5">
                     <div class="flex items-center gap-2 mb-4">
-                        <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        <h4 class="font-bold text-[11px] text-slate-900 uppercase tracking-widest">Alamat Pengiriman</h4>
+                        <svg class="w-5 h-5 text-[#d4af37]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <h4 class="font-bold text-[11px] text-[#064e3b] uppercase tracking-widest">Alamat Pengiriman</h4>
                     </div>
 
                     <div id="gps-status-box" class="flex items-center justify-between p-3 bg-red-50 border border-red-100 rounded-xl mb-3 transition-colors">
@@ -445,21 +457,21 @@
                             <span class="block text-[9px] uppercase tracking-wider font-bold text-slate-500 mb-0.5">Titik Koordinat (Wajib)</span>
                             <span id="gps-status-text" class="text-[10px] text-red-600 font-bold">❌ Belum Diatur</span>
                         </div>
-                        <button onclick="bukaModalMap()" class="bg-slate-900 text-white px-3 py-2 rounded-lg text-[9px] font-bold uppercase tracking-widest hover:bg-slate-800 active:scale-95 transition">
+                        <button onclick="bukaModalMap()" class="bg-[#064e3b] text-[#eab308] border border-[#d4af37] px-3 py-2 rounded-lg text-[9px] font-bold uppercase tracking-widest hover:bg-[#047857] active:scale-95 transition">
                             Buka Peta
                         </button>
                     </div>
 
-                    <label class="block text-[9px] font-bold text-slate-700 uppercase tracking-wider mb-1.5">Detail Alamat Lengkap</label>
-                    <textarea id="manual-address" rows="3" placeholder="Contoh: Jl. Sudirman No 10, RT 01/RW 02. Pagar warna hitam depan Indomaret." class="w-full border border-slate-200 p-3 text-xs rounded-xl focus:border-amber-500 focus:ring-1 focus:ring-amber-500 outline-none transition bg-slate-50 mb-3"></textarea>
+                    <label class="block text-[9px] font-bold text-[#064e3b] uppercase tracking-wider mb-1.5">Detail Alamat Lengkap</label>
+                    <textarea id="manual-address" rows="3" placeholder="Contoh: Jl. Sudirman No 10, RT 01/RW 02. Pagar warna hitam depan Indomaret." class="w-full border border-[#d4af37]/50 p-3 text-xs rounded-xl focus:border-[#047857] focus:ring-1 focus:ring-[#047857] outline-none transition bg-[#fffbeb]/50 mb-3"></textarea>
 
-                    <button onclick="simpanProfilAlamat(this)" class="w-full bg-amber-600 text-white font-bold text-[10px] uppercase tracking-widest py-3 rounded-xl hover:bg-amber-700 transition shadow-lg shadow-amber-500/20">
-                    Simpan Data Alamat
+                    <button onclick="simpanProfilAlamat(this)" class="w-full bg-gradient-to-r from-[#064e3b] to-[#047857] text-white border border-[#d4af37] font-bold text-[10px] uppercase tracking-widest py-3 rounded-xl hover:from-[#047857] hover:to-[#15803d] transition shadow-lg shadow-emerald-900/20">
+                        Simpan Data Alamat
                     </button>
                 </div>
 
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
-                    <h4 class="font-bold text-[11px] text-slate-900 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Riwayat Pesanan COD</h4>
+                <div class="bg-white rounded-2xl shadow-sm border border-[#d4af37]/50 p-5">
+                    <h4 class="font-bold text-[11px] text-[#064e3b] uppercase tracking-widest mb-3 border-b border-[#d4af37]/30 pb-2">Riwayat Pesanan COD</h4>
                     
                     <!-- BANNER INFO NOTA WA -->
                     <div class="bg-[#25D366]/10 border border-[#25D366]/20 rounded-xl p-3 mb-4 flex gap-3 items-start">
@@ -482,57 +494,57 @@
         </main>
 
         <main id="view-pdf" class="view-section max-w-3xl mx-auto px-4 py-6 min-h-screen pb-40">
-    <div class="flex items-center justify-between mb-6 border-b border-slate-200 pb-3">
-        <h2 class="text-lg md:text-xl font-bold serif-font text-slate-900 uppercase tracking-widest">Kalkulasi Cetak PDF</h2>
-        <button onclick="switchView('home')" class="flex items-center gap-1.5 text-[9px] font-bold text-slate-500 hover:text-amber-600 uppercase tracking-widest transition-colors bg-slate-100 hover:bg-amber-50 px-3 py-1.5 rounded-full">
+    <div class="flex items-center justify-between mb-6 border-b border-[#d4af37]/40 pb-3">
+        <h2 class="text-lg md:text-xl font-bold serif-font text-[#064e3b] uppercase tracking-widest">Kalkulasi Cetak PDF</h2>
+        <button onclick="switchView('home')" class="flex items-center gap-1.5 text-[9px] font-bold text-[#064e3b] hover:text-[#eab308] uppercase tracking-widest transition-colors bg-[#fffbeb] border border-[#d4af37]/50 hover:bg-[#064e3b] px-3 py-1.5 rounded-full">
             Kembali
         </button>
     </div>
 
     <!-- Area Upload -->
-    <div id="pdf-upload-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 text-center">
+    <div id="pdf-upload-section" class="bg-white rounded-2xl shadow-sm border border-[#d4af37]/50 p-6 text-center">
         <input type="file" id="pdf-file-input" class="hidden" accept=".pdf" multiple />
-        <div onclick="document.getElementById('pdf-file-input').click()" class="border-2 border-dashed border-slate-300 rounded-xl p-8 hover:bg-slate-50 hover:border-amber-400 cursor-pointer transition-all">
-            <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
-            <h3 class="text-sm font-bold text-slate-700 mb-1">Tap untuk Pilih File PDF</h3>
-            <p class="text-[10px] text-slate-500">Mendukung banyak file sekaligus</p>
+        <div onclick="document.getElementById('pdf-file-input').click()" class="border-2 border-dashed border-[#047857]/40 rounded-xl p-8 hover:bg-[#fffbeb] hover:border-[#d4af37] cursor-pointer transition-all">
+            <svg class="w-12 h-12 text-[#047857]/50 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+            <h3 class="text-sm font-bold text-[#064e3b] mb-1">Tap untuk Pilih File PDF</h3>
+            <p class="text-[10px] text-[#047857]">Mendukung banyak file sekaligus</p>
         </div>
     </div>
 
     <!-- Area Progress -->
-    <div id="pdf-progress-section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-6 mt-4">
-        <h3 class="text-xs font-bold text-slate-700 mb-4 text-center uppercase">Menganalisis File...</h3>
-        <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden mb-2">
-            <div id="pdf-progress-bar" class="bg-amber-500 h-full transition-all duration-300" style="width: 0%"></div>
+    <div id="pdf-progress-section" class="hidden bg-white rounded-2xl shadow-sm border border-[#d4af37]/50 p-6 mt-4">
+        <h3 class="text-xs font-bold text-[#064e3b] mb-4 text-center uppercase">Menganalisis File...</h3>
+        <div class="w-full bg-[#fffbeb] border border-[#d4af37]/30 rounded-full h-2 overflow-hidden mb-2">
+            <div id="pdf-progress-bar" class="bg-gradient-to-r from-[#064e3b] to-[#eab308] h-full transition-all duration-300" style="width: 0%"></div>
         </div>
-        <p id="pdf-progress-text" class="text-[9px] text-center text-slate-500 font-bold tracking-widest"></p>
+        <p id="pdf-progress-text" class="text-[9px] text-center text-[#047857] font-bold tracking-widest"></p>
     </div>
 
     <!-- Area Hasil & Tombol Keranjang -->
     <div id="pdf-results-section" class="hidden mt-4 space-y-4">
         
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+        <div class="bg-white rounded-2xl shadow-sm border border-[#d4af37]/50 p-5">
             <!-- Daftar File -->
-            <h3 class="font-bold text-[11px] text-slate-900 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Daftar File PDF</h3>
+            <h3 class="font-bold text-[11px] text-[#064e3b] uppercase tracking-widest mb-3 border-b border-[#d4af37]/30 pb-2">Daftar File PDF</h3>
             <div id="pdf-file-list" class="space-y-2 text-[10px] text-slate-600 mb-5 max-h-40 overflow-y-auto custom-scroll pr-1">
                 <!-- Detail file akan dimuat lewat JS -->
             </div>
         
 
             <!-- Total Kalkulasi Halaman -->
-            <h3 class="font-bold text-[11px] text-slate-900 uppercase tracking-widest mb-3 border-b border-slate-100 pb-2">Rincian Total Kategori Warna</h3>
-            <div class="space-y-2 text-xs text-slate-600">
-                <div class="flex justify-between"><span>Hitam Putih (BW):</span> <strong id="res-bw">0 hal</strong></div>
-                <div class="flex justify-between"><span>Warna Ringan (<= 20%):</span> <strong id="res-light">0 hal</strong></div>
-                <div class="flex justify-between"><span>Warna Sedang (> 20%):</span> <strong id="res-medium">0 hal</strong></div>
-                <div class="flex justify-between"><span>Warna Full (> 50%):</span> <strong id="res-heavy">0 hal</strong></div>
+            <h3 class="font-bold text-[11px] text-[#064e3b] uppercase tracking-widest mb-3 border-b border-[#d4af37]/30 pb-2">Rincian Total Kategori Warna</h3>
+            <div class="space-y-2 text-xs text-slate-700">
+                <div class="flex justify-between"><span>Hitam Putih (BW):</span> <strong id="res-bw" class="text-[#064e3b]">0 hal</strong></div>
+                <div class="flex justify-between"><span>Warna Ringan (<= 20%):</span> <strong id="res-light" class="text-[#064e3b]">0 hal</strong></div>
+                <div class="flex justify-between"><span>Warna Sedang (> 20%):</span> <strong id="res-medium" class="text-[#064e3b]">0 hal</strong></div>
+                <div class="flex justify-between"><span>Warna Full (> 50%):</span> <strong id="res-heavy" class="text-[#064e3b]">0 hal</strong></div>
             </div>
         </div>
 
         <!-- Tombol Aksi (Tambah File / File Baru) -->
         <div class="flex gap-2">
-            <button onclick="tambahFilePdf()" class="flex-1 flex justify-center items-center gap-1.5 bg-amber-50 text-amber-600 font-bold text-[9px] uppercase tracking-widest py-3.5 rounded-xl border border-amber-200 hover:bg-amber-100 transition active:scale-95 shadow-sm">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            <button onclick="tambahFilePdf()" class="flex-1 flex justify-center items-center gap-1.5 bg-[#fffbeb] text-[#064e3b] font-bold text-[9px] uppercase tracking-widest py-3.5 rounded-xl border border-[#d4af37] hover:bg-amber-100 transition active:scale-95 shadow-sm">
+                <svg class="w-4 h-4 text-[#047857]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                 Tambah File
             </button>
             <button onclick="resetFilePdf()" class="flex-1 flex justify-center items-center gap-1.5 bg-slate-50 text-slate-500 font-bold text-[9px] uppercase tracking-widest py-3.5 rounded-xl border border-slate-200 hover:bg-slate-100 hover:text-red-500 transition active:scale-95 shadow-sm">
@@ -541,28 +553,27 @@
             </button>
         </div>
 
-        <button onclick="masukkanPdfKeKeranjang()" class="w-full flex justify-center items-center gap-2 bg-slate-900 text-white font-bold text-[11px] uppercase tracking-[0.1em] py-4 rounded-xl hover:bg-slate-800 transition shadow-lg">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        <button onclick="masukkanPdfKeKeranjang()" class="w-full flex justify-center items-center gap-2 bg-gradient-to-r from-[#064e3b] to-[#047857] text-white border border-[#d4af37] font-bold text-[11px] uppercase tracking-[0.1em] py-4 rounded-xl hover:from-[#047857] hover:to-[#15803d] transition shadow-lg shadow-emerald-900/20">
+            <svg class="w-4 h-4 text-[#eab308]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
             Masukkan ke Keranjang
         </button>
     </div>
-
     <canvas id="hidden-pdf-canvas" class="hidden"></canvas>
 </main>
     </div>
 
-    <nav class="fixed bottom-0 w-full z-50 bg-white/95 backdrop-blur-lg border-t border-slate-200 pb-safe shadow-[0_-5px_15px_rgba(0,0,0,0.02)]">
+    <nav class="fixed bottom-0 w-full z-50 bg-white/95 backdrop-blur-lg border-t border-[#d4af37]/50 pb-safe shadow-[0_-5px_15px_rgba(6,78,59,0.05)]">
         <div class="max-w-7xl mx-auto flex justify-around">
-            <button id="nav-home" onclick="switchView('home')" class="nav-btn active flex flex-col items-center p-3 w-20 text-amber-600 transition-colors">
+            <button id="nav-home" onclick="switchView('home')" class="nav-btn active flex flex-col items-center p-3 w-20 text-[#064e3b] transition-colors">
                 <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
                 <span class="text-[9px] font-bold uppercase tracking-wider">Produk</span>
             </button>
-            <button id="nav-cart" onclick="switchView('cart')" class="nav-btn flex flex-col items-center p-3 w-20 text-slate-400 hover:text-amber-600 transition-colors relative">
+            <button id="nav-cart" onclick="switchView('cart')" class="nav-btn flex flex-col items-center p-3 w-20 text-slate-400 hover:text-[#064e3b] transition-colors relative">
                 <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
-                <span id="cart-badge" class="absolute top-1.5 right-4 bg-red-500 text-white text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full hidden shadow-sm border border-white">0</span>
+                <span id="cart-badge" class="absolute top-1.5 right-4 bg-[#064e3b] text-[#eab308] text-[9px] font-bold w-4 h-4 flex items-center justify-center rounded-full hidden shadow-sm border border-[#d4af37]">0</span>
                 <span class="text-[9px] font-bold uppercase tracking-wider">Keranjang</span>
             </button>
-            <button id="nav-profile" onclick="switchView('profile')" class="nav-btn flex flex-col items-center p-3 w-20 text-slate-400 hover:text-amber-600 transition-colors">
+            <button id="nav-profile" onclick="switchView('profile')" class="nav-btn flex flex-col items-center p-3 w-20 text-slate-400 hover:text-[#064e3b] transition-colors">
                 <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
                 <span class="text-[9px] font-bold uppercase tracking-wider">Profil</span>
             </button>
@@ -593,15 +604,15 @@
             <div id="modal-scroll-area" onscroll="handleModalScroll()" class="w-full md:w-1/2 pt-6 px-6 pb-0 md:pt-12 md:px-12 md:pb-0 flex-1 flex flex-col bg-white overflow-y-auto custom-scroll min-h-0 relative">
                 <div class="mb-auto pb-4">
                     <div class="flex items-center gap-3 mb-3">
-                        <span id="modal-tag" class="text-[9px] font-extrabold text-amber-600 uppercase tracking-[0.3em] bg-amber-50 px-2 py-1 rounded">KATEGORI</span>
+                        <span id="modal-tag" class="text-[9px] font-extrabold text-[#064e3b] uppercase tracking-[0.3em] bg-[#fffbeb] border border-[#d4af37]/50 px-2.5 py-1 rounded">KATEGORI</span>
                     </div>
-                    <h2 id="modal-title" class="text-2xl md:text-3xl font-bold text-slate-900 serif-font mb-4 leading-tight uppercase">Nama Produk</h2>
+                    <h2 id="modal-title" class="text-2xl md:text-3xl font-bold text-[#064e3b] serif-font mb-4 leading-tight uppercase">Nama Produk</h2>
                     
-                    <div id="modal-price-container" class="gold-border pl-4 py-2.5 mb-6 bg-slate-50/80 rounded-r-xl">
-    <p class="text-[8px] uppercase tracking-widest text-slate-400 mb-0.5 font-bold">Harga Satuan</p>
+                    <div id="modal-price-container" class="gold-border pl-4 py-2.5 mb-6 bg-[#fffbeb] rounded-r-xl border-y border-r border-[#d4af37]/30">
+    <p class="text-[8px] uppercase tracking-widest text-[#047857] mb-0.5 font-bold">Harga Satuan</p>
     <div id="modal-price-old" class="text-xs line-through text-slate-400 hidden"></div>
-    <div id="modal-price" class="text-xl md:text-2xl font-bold text-slate-900 italic serif-font">Harga</div>
-    <div id="modal-snk-promo" class="text-[9px] text-amber-600 font-medium mt-1 hidden">*S&K: </div>
+    <div id="modal-price" class="text-xl md:text-2xl font-bold text-[#064e3b] italic serif-font">Harga</div>
+    <div id="modal-snk-promo" class="text-[9px] text-[#b45309] font-medium mt-1 hidden">*S&K: </div>
 </div>
 
 <!-- Tambahan Fitur Qty Jasa & ATK -->
@@ -625,17 +636,17 @@
                 
                 <div class="mt-4 pt-3 pb-8 md:pb-12 pb-safe bg-white border-t border-slate-50 sticky bottom-0 flex gap-2 z-20 shadow-[0_-15px_15px_rgba(255,255,255,0.95)]">
                     <div id="scroll-hint" class="absolute -top-12 left-0 right-0 flex justify-center pointer-events-none scroll-indicator opacity-0 z-30">
-                        <span class="bg-slate-900/80 text-white text-[9px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-md backdrop-blur-sm border border-white/10">
+                        <span class="bg-[#064e3b]/90 text-[#fffbeb] text-[9px] font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full flex items-center gap-1.5 shadow-md backdrop-blur-sm border border-[#d4af37]/60">
                             Geser ke Bawah 
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+                            <svg class="w-3 h-3 text-[#eab308]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
                         </span>
                     </div>  
                     <button onclick="hubungiAdmin('produk', document.getElementById('modal-title').innerText)" class="flex items-center justify-center bg-[#25D366]/10 text-[#25D366] p-2.5 rounded-xl hover:bg-[#25D366]/20 transition-all active:scale-95 border border-[#25D366]/30 shadow-sm" title="Tanya Admin via WA">
                         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.183-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.765-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.031 22c-1.144 0-2.28-.276-3.32-.821l-7.054 1.85 1.884-6.883c-.636-1.114-.972-2.394-.972-3.712 0-5.511 4.489-10 10-10s10 4.489 10 10-4.489 10-10 10z"></path></svg>
                     </button>
-                    <button onclick="handleAddToCartClick()" class="group flex-1 flex items-center justify-between bg-slate-900 text-white p-1 rounded-xl overflow-hidden transition-all hover:bg-slate-800 active:scale-[0.98] shadow-xl shadow-slate-200/50 border border-slate-800">
+                    <button onclick="handleAddToCartClick()" class="group flex-1 flex items-center justify-between bg-gradient-to-r from-[#064e3b] to-[#047857] text-white p-1 rounded-xl overflow-hidden transition-all hover:from-[#047857] hover:to-[#15803d] active:scale-[0.98] shadow-xl shadow-emerald-900/20 border border-[#d4af37]">
                         <span class="pl-4 text-[10px] md:text-xs font-bold uppercase tracking-[0.2em]">Tambah Keranjang</span>
-                        <div class="bg-amber-500 text-slate-900 p-3.5 rounded-lg transition-transform group-hover:scale-105">
+                        <div class="bg-[#d4af37] text-[#064e3b] p-3.5 rounded-lg transition-transform group-hover:scale-105">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                         </div>
                     </button>
@@ -647,12 +658,12 @@
     <div id="modal-invitation" class="fixed inset-0 bg-slate-900/80 hidden z-[150] flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="bg-white w-full max-w-2xl rounded-2xl px-5 pb-5 pt-0 shadow-2xl relative max-h-[90vh] overflow-y-auto animate-in zoom-in duration-200 border border-slate-200 custom-scroll">
             
-            <div class="flex justify-between items-center sticky top-0 bg-white z-50 pt-5 pb-3 mb-3 border-b border-slate-100">
+           <div class="flex justify-between items-center sticky top-0 bg-white z-50 pt-5 pb-3 mb-3 border-b border-[#d4af37]/30">
                 <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 bg-amber-100 text-amber-600 rounded flex items-center justify-center">
+                    <div class="w-6 h-6 bg-[#064e3b] text-[#eab308] border border-[#d4af37] rounded flex items-center justify-center">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
                     </div>
-                    <h3 class="text-lg font-bold serif-font text-slate-900">Konsep Undangan</h3>
+                    <h3 class="text-lg font-bold serif-font text-[#064e3b]">Konsep Undangan</h3>
                 </div>
                 
                 <button onclick="document.getElementById('modal-invitation').classList.add('hidden'); resetFormUndangan();" class="text-slate-500 hover:text-red-600 bg-white border border-slate-200 shadow-sm p-1.5 rounded-full transition-all active:scale-95">
@@ -811,8 +822,8 @@
                     </div>
                 </div>
 
-                <div class="sticky bottom-0 bg-white pt-2 pb-2 mt-4 space-y-2 border-t border-slate-100">
-                    <button type="submit" class="w-full bg-slate-900 text-white font-bold text-[10px] uppercase tracking-widest py-3.5 rounded-lg hover:bg-slate-800 transition shadow-lg">
+                <div class="sticky bottom-0 bg-white pt-2 pb-2 mt-4 space-y-2 border-t border-[#d4af37]/30">
+                    <button type="submit" class="w-full bg-gradient-to-r from-[#064e3b] to-[#047857] text-white border border-[#d4af37] font-bold text-[10px] uppercase tracking-widest py-3.5 rounded-lg hover:from-[#047857] hover:to-[#15803d] transition shadow-lg shadow-emerald-900/20">
                         Simpan & Masukkan Keranjang
                     </button>
                     
@@ -854,7 +865,7 @@
                 <p id="map-detected-address" class="text-[10px] text-slate-800 font-medium italic line-clamp-2">Sedang mencari alamat...</p>
             </div>
 
-            <button onclick="simpanTitikMap()" class="w-full bg-amber-600 text-white font-bold text-[11px] uppercase tracking-widest py-3.5 rounded-xl hover:bg-amber-700 transition mt-3 shadow-lg shadow-amber-500/30">
+            <button onclick="simpanTitikMap()" class="w-full bg-gradient-to-r from-[#064e3b] to-[#047857] text-white border border-[#d4af37] font-bold text-[11px] uppercase tracking-widest py-3.5 rounded-xl hover:from-[#047857] hover:to-[#15803d] transition mt-3 shadow-lg shadow-emerald-900/25">
                 Gunakan Titik Ini
             </button>
         </div>
@@ -1093,9 +1104,9 @@ function switchView(viewId, isHistoryEvent = false) {
         homeHeader.style.display = 'none';
     }
     
-    // Reset warna semua tombol navigasi bawah
+  // Reset warna semua tombol navigasi bawah
     document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('text-amber-600');
+        btn.classList.remove('text-[#064e3b]');
         btn.classList.add('text-slate-400');
     });
     
@@ -1103,7 +1114,7 @@ function switchView(viewId, isHistoryEvent = false) {
     const navBtn = document.getElementById(`nav-${viewId}`);
     if (navBtn) {
         navBtn.classList.remove('text-slate-400');
-        navBtn.classList.add('text-amber-600');
+        navBtn.classList.add('text-[#064e3b]');
     }
     
     if(viewId === 'cart') renderCart();
@@ -1870,9 +1881,7 @@ document.getElementById('auth-form-element').reset();
 
         function getImageUrl(url) {
     if (!url || url.trim() === "") {
-        return window.location.hostname === 'muflihprint.vercel.app' 
-            ? './logo-muflih.png' 
-            : './logo-vip.png';
+        return './logo-aim.png';
     }
     return url.trim();
 }
@@ -2020,22 +2029,22 @@ listProduk = data.map(item => {
                     priceHTML = `
                         <div class="flex items-center justify-center gap-1.5 mt-1">
                             <span class="text-[8px] line-through text-slate-400">${formatIDR(item.harga)}</span>
-                            <span class="text-[11px] font-bold text-amber-600 italic serif-font">${formatIDR(item.harga_promo)}</span>
+                            <span class="text-[11px] font-bold text-[#b45309] italic serif-font">${formatIDR(item.harga_promo)}</span>
                         </div>
                     `;
                 } else {
-                    priceHTML = `<div class="text-[11px] font-bold text-slate-900 italic serif-font mt-1">${formatIDR(item.harga)}</div>`;
+                    priceHTML = `<div class="text-[11px] font-bold text-[#064e3b] italic serif-font mt-1">${formatIDR(item.harga)}</div>`;
                 }
                 
                 return `
                     <div class="product-card">
                         <div class="image-container cursor-pointer group" onclick="bukaModalById('${item.id}')">
                             ${isPromo ? '<div class="absolute top-2 right-2 z-10 text-[7px] font-bold px-2.5 py-1 promo-tag uppercase tracking-[0.1em] rounded shadow-md">PROMO</div>' : ''}
-                            <img src="${getImageUrl(daftarGambar[0])}" loading="lazy" class="${getImageUrl(daftarGambar[0]).includes('logo-vip.png') || getImageUrl(daftarGambar[0]).includes('logo-muflih.png') ? 'w-24 h-24 object-contain absolute inset-0 m-auto opacity-50' : 'w-full h-full object-cover'}">
+                            <img src="${getImageUrl(daftarGambar[0])}" loading="lazy" class="${getImageUrl(daftarGambar[0]).includes('logo-aim.png') ? 'w-24 h-24 object-contain absolute inset-0 m-auto opacity-50' : 'w-full h-full object-cover'}">
                         </div>
                         <div class="p-4 text-center">
-                            <span class="text-[7px] font-extrabold text-amber-500 uppercase tracking-[0.2em] mb-1 block bg-amber-50 inline-block px-1.5 py-0.5 rounded">${item.kategori}</span>
-                            <h3 class="font-bold text-slate-800 text-[10px] uppercase tracking-wider mb-0.5 truncate">${item.nama}</h3>
+                            <span class="text-[7px] font-extrabold text-[#064e3b] uppercase tracking-[0.2em] mb-1 block bg-[#fffbeb] border border-[#d4af37]/50 inline-block px-2 py-0.5 rounded">${item.kategori}</span>
+                            <h3 class="font-bold text-[#064e3b] text-[10px] uppercase tracking-wider mb-0.5 truncate">${item.nama}</h3>
                             ${priceHTML}
                         </div>
                     </div>
@@ -3085,8 +3094,8 @@ function masukkanPdfKeKeranjang() {
     let noWA = WHATSAPP_ADMIN;
     if (noWA.startsWith('0')) noWA = '62' + noWA.substring(1);
     
-    // Tentukan nama toko secara dinamis berdasarkan domain
-    const namaToko = window.location.hostname === 'muflihprint.vercel.app' ? 'MUFLIH PRINT' : 'VI PRINTING';
+        // Identitas nama toko AIM KREASI
+    const namaToko = 'AIM KREASI';
     
     let pesan = `Halo Admin ${namaToko}, saya mau bertanya.`;
     
@@ -3234,7 +3243,7 @@ if (!modalOtp.classList.contains('hidden')) {
         }
         
         document.querySelectorAll('.nav-btn').forEach(btn => {
-            btn.classList.remove('text-amber-600');
+            btn.classList.remove('text-[#064e3b]');
             btn.classList.add('text-slate-400');
         });
         
@@ -3242,7 +3251,7 @@ if (!modalOtp.classList.contains('hidden')) {
         const navBtn = document.getElementById(`nav-${state.page}`);
         if (navBtn) {
             navBtn.classList.remove('text-slate-400');
-            navBtn.classList.add('text-amber-600');
+            navBtn.classList.add('text-[#064e3b]');
         }
         
         // Memastikan scroll ikut naik ketika tombol back HP ditekan
