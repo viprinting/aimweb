@@ -1946,7 +1946,7 @@ document.getElementById('auth-form-element').reset();
                 if (!response.ok) throw new Error("Gagal mengambil data dari server");
 
                 const data = await response.json();
-const isMuflih = window.location.hostname === 'muflihprint.vercel.app';
+const isMuflih = window.location.hostname === 'aimkreasi.vercel.app';
 
 listProduk = data.map(item => {
     const kategori = (item.kategori || "Umum").toLowerCase();
